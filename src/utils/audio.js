@@ -56,9 +56,9 @@ async function elevenLabsSpeak(text, style = 'statement') {
   const cacheKey = `${text}__${style}`;
   
   // Return cached audio if available
-  if (audioCache.has(cacheKey)) {
-    return audioCache.get(cacheKey);
-  }
+//if (audioCache.has(cacheKey)) {
+  //return audioCache.get(cacheKey);
+//}
 
   const settings = VOICE_SETTINGS[style] || VOICE_SETTINGS.statement;
 
@@ -87,7 +87,7 @@ async function elevenLabsSpeak(text, style = 'statement') {
     const blobUrl = URL.createObjectURL(blob);
 
     // Cache for future use
-    audioCache.set(cacheKey, blobUrl);
+   //adioCache.set(cacheKey, blobUrl);
     console.log(`✅ Audio cached successfully`);
     
     return blobUrl;
