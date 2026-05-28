@@ -7,7 +7,7 @@ dotenv.config({ path: '.env.local' });
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const apiKey = process.env.VITE_ELEVENLABS_API_KEY;
-const voiceId = 'iBo5PWT1qLiEyqhM7TrG'; // Custom voice from voice lab
+const voiceId = 'Xb7hH8MSUJpSbSDYk0k2'; // Custom voice from voice lab
 const audioDir = path.join(__dirname, '../public/assets/audio');
 
 if (!fs.existsSync(audioDir)) {
