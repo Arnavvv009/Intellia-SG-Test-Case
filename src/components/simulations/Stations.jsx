@@ -1,6 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Base10Blocks, PlaceValueChart, NumberLine200, SymbolButton, FeedbackOverlay } from '../shared/SharedComponents';
-import { narrate } from '../../utils/audio';
+import { narrate, preloadNarration, stopNarration } from '../../utils/audio';
+import { 
+  simulateStation1Intro, 
+  simulateStation2Intro, 
+  simulateStation3Intro, 
+  playCorrectAnswer, 
+  playIncorrectAnswer 
+} from '../../utils/narration';
 
 export const Base10Station = ({ onComplete }) => {
   const [problemIndex, setProblemIndex] = useState(0);
@@ -17,6 +24,13 @@ export const Base10Station = ({ onComplete }) => {
   ];
 
   useEffect(() => {
+    const segments = simulateStation1Intro();
+    preloadNarration(segments);
+    const narration = narrate(segments, true);
+    return () => narration.cancel();
+  }, []);
+
+  useEffect(() => {
     setNumA(problems[problemIndex].a);
     setNumB(problems[problemIndex].b);
   }, [problemIndex]);
@@ -30,11 +44,9 @@ export const Base10Station = ({ onComplete }) => {
     });
     
     // Add voice feedback
-    if (isCorrect) {
-      narrate([{ text: "Correct! Well done!", style: "celebration" }], true);
-    } else {
-      narrate([{ text: "Not quite. Let's try again!", style: "encouragement" }], true);
-    }
+    const feedbackSegments = isCorrect ? playCorrectAnswer() : playIncorrectAnswer();
+    preloadNarration(feedbackSegments);
+    narrate(feedbackSegments, true);
   };
 
   const handleNext = () => {
@@ -77,6 +89,13 @@ export const PlaceValueStation = ({ onComplete }) => {
     { a: 199, b: 200, highlight: 'hundreds', exp: "2 hundreds is more than 1 hundred." }
   ];
 
+  useEffect(() => {
+    const segments = simulateStation2Intro();
+    preloadNarration(segments);
+    const narration = narrate(segments, true);
+    return () => narration.cancel();
+  }, []);
+
   const p = problems[problemIndex];
 
   const handleAnswer = () => {
@@ -88,11 +107,9 @@ export const PlaceValueStation = ({ onComplete }) => {
     });
     
     // Add voice feedback
-    if (isCorrect) {
-      narrate([{ text: "Correct! Well done!", style: "celebration" }], true);
-    } else {
-      narrate([{ text: "Not quite. Let's try again!", style: "encouragement" }], true);
-    }
+    const feedbackSegments = isCorrect ? playCorrectAnswer() : playIncorrectAnswer();
+    preloadNarration(feedbackSegments);
+    narrate(feedbackSegments, true);
   };
 
   const handleNext = () => {
@@ -140,6 +157,13 @@ export const SentenceStation = ({ onComplete }) => {
     { a: 156, b: 154, exp: "156 is greater than 154." }
   ];
 
+  useEffect(() => {
+    const segments = simulateStation3Intro();
+    preloadNarration(segments);
+    const narration = narrate(segments, true);
+    return () => narration.cancel();
+  }, []);
+
   const p = problems[problemIndex];
 
   const handleAnswer = () => {
@@ -151,11 +175,9 @@ export const SentenceStation = ({ onComplete }) => {
     });
     
     // Add voice feedback
-    if (isCorrect) {
-      narrate([{ text: "Correct! Well done!", style: "celebration" }], true);
-    } else {
-      narrate([{ text: "Not quite. Let's try again!", style: "encouragement" }], true);
-    }
+    const feedbackSegments = isCorrect ? playCorrectAnswer() : playIncorrectAnswer();
+    preloadNarration(feedbackSegments);
+    narrate(feedbackSegments, true);
   };
 
   const handleNext = () => {

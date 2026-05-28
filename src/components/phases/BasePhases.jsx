@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { narrate, stopNarration } from '../../utils/audio';
+import { narrate, stopNarration, preloadNarration, celebrate } from '../../utils/audio';
+import { introNarration, wonderNarration, reflectNarration } from '../../utils/narration';
 
 export const ProgressMap = ({ currentPhase }) => {
   const phases = [
@@ -46,20 +47,12 @@ export const MascotAvatar = ({ mood = 'happy', text }) => {
 export const IntroScreen = ({ onStart }) => {
   // Narrate intro on mount
   useEffect(() => {
-    console.log('🏠 HOME PAGE LOADED - Starting narration...');
-    narrate([
-      { text: "Welcome to Comparing Numbers! Get ready for a fun adventure with numbers!", style: "celebration" },
-      { text: "Join Wei Ming on a journey to compare numbers 0 to 200 through stories, simulations, and fun games!", style: "encouragement" },
-      { text: "Ready for a comparing adventure?", style: "question" }
-    ], true).then(() => {
-      console.log('✅ Home page narration complete');
-    }).catch(err => {
-      console.error('❌ Home page narration failed:', err);
-    });
+    const segments = introNarration();
+    preloadNarration(segments);
+    const narration = narrate(segments, true);
     
     return () => {
-      console.log('🏠 Home page cleanup');
-      stopNarration();
+      narration.cancel();
     };
   }, []);
 
@@ -98,12 +91,10 @@ export const IntroScreen = ({ onStart }) => {
 export const WonderPhase = ({ onComplete }) => {
   // Narrate wonder prompt on mount
   useEffect(() => {
-    narrate([
-      { text: "Hmm, I wonder...", style: "thinking" },
-      { text: "If you had a jar full of stickers, how would you know which jar has more?", style: "question" },
-      { text: "What if there's a magical trick using place value?", style: "encouragement" }
-    ], true);
-    return () => stopNarration();
+    const segments = wonderNarration();
+    preloadNarration(segments);
+    const narration = narrate(segments, true);
+    return () => narration.cancel();
   }, []);
 
   return (
@@ -129,11 +120,10 @@ export const WonderPhase = ({ onComplete }) => {
 export const ReflectPhase = ({ xp, onComplete }) => {
   // Narrate reflection on mount
   useEffect(() => {
-    narrate([
-      { text: "Amazing work! You're a math champion!", style: "celebration" },
-      { text: `You've earned ${xp} experience points today! Well done!`, style: "encouragement" }
-    ], true);
-    return () => stopNarration();
+    const segments = reflectNarration(xp);
+    preloadNarration(segments);
+    const narration = narrate(segments, true);
+    return () => narration.cancel();
   }, [xp]);
 
   return (

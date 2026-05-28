@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { storyContent } from '../../data/storyContent';
-import { narrate, stopNarration } from '../../utils/audio';
+import { narrate, stopNarration, preloadNarration } from '../../utils/audio';
 
 export const StoryPhase = ({ onComplete }) => {
   const [currentPanel, setCurrentPanel] = useState(0);
@@ -12,6 +12,7 @@ export const StoryPhase = ({ onComplete }) => {
   useEffect(() => {
     stopNarration();
     if (panel.narration && panel.narration.length > 0) {
+      preloadNarration(panel.narration);
       narrate(panel.narration, true);
     }
     return () => stopNarration();

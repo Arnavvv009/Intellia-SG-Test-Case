@@ -8,21 +8,21 @@ export const storyContent = {
     {
       id: 1,
       title: "Meet the Stickers!",
-      text: "Wei Ming has 126 stickers. Priya has 89 stickers. Who has more? To find out, we need to COMPARE the numbers!",
+      text: "Alex has 126 stickers. John has 89 stickers. Who has more? To find out, we need to COMPARE the numbers!",
       visual: "characters_stickers",
       narration: [
-        { text: "Wei Ming has one hundred and twenty-six stickers. Priya has eighty-nine stickers.", style: 'statement' },
+        { text: "Alex has one hundred and twenty-six stickers. John has eighty-nine stickers.", style: 'statement' },
         { text: "Who has more? To find out, we need to compare the numbers!", style: 'question' }
       ]
     },
     {
       id: 2,
       title: "Check the Place Value",
-      text: "Let us look at the place value chart. We always compare the hundreds first. Wei Ming has 1 hundred. Priya has 0 hundreds.",
+      text: "Let us look at the place value chart. We always compare the hundreds first. Emma has 1 hundred. Lucas has 0 hundreds.",
       visual: "place_value_chart_compare",
       narration: [
         { text: "Let us look at the place value chart. We always compare the hundreds first.", style: 'instruction' },
-        { text: "Wei Ming has one hundred. Priya has zero hundreds.", style: 'emphasis' },
+        { text: "Emma has one hundred. Lucas has zero hundreds.", style: 'emphasis' },
         { text: "One is more than zero, so one hundred and twenty-six is greater than eighty-nine.", style: 'statement' }
       ]
     },

@@ -3,7 +3,7 @@
  * Includes 100 randomized questions across 10 types as per TRD.
  */
 
-const characterNames = ["Wei Ming", "Priya", "Ahmad", "Siti", "Raju", "Jun", "Xiao Ling", "Ryan", "Nadia", "Arjun"];
+const characterNames = ["Alex", "John", "Emma", "Lucas", "Sophie", "Noah", "Olivia", "Ethan", "Ava", "Liam"];
 const objects = ["stickers", "stamps", "marbles", "pages", "points", "steps", "bookmarks", "erasers"];
 
 // Helper to get random item
