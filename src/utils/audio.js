@@ -1,85 +1,31 @@
 // ──────────────────────────────────────────────────
-// Enhanced Audio Narration Engine
-// Natural, teacher-like speech for young learners
+// Local Audio Narration Engine
+// Uses only local audio files from audioMap
 // ──────────────────────────────────────────────────
 
 import { audioMap as importedAudioMap } from './audioMap.js';
 
 let currentQueue = null;   // active narration queue id
 let isSpeaking = false;
-let currentAudio = null;   // Active HTMLAudioElement for ElevenLabs
+let currentAudio = null;   // Active HTMLAudioElement for local audio
 let playId = 0;            // Counter to prevent delayed playback
-const elevenLabsCache = new Map(); // Cache generated audio URLs
-
-// Voice ID: Female voice from reference module
-const ELEVENLABS_VOICE_ID = 'Xb7hH8MSUJpSbSDYk0k2';
 
 let audioMap = importedAudioMap || {};
 
 console.log('[Audio Engine] Initialized. audioMap entries:', Object.keys(audioMap).length);
 console.log('[Audio Engine] Sample audioMap entries:', Object.keys(audioMap).slice(0, 3));
 
-// ─── Speech Types (vary pitch/rate for natural delivery) ──
-// Optimized for young learners (6-8 years old)
-// Higher pitch = More engaging for children
-// Slower rates = Better comprehension and emphasis
-const SPEECH_STYLES = {
-  // Normal teaching voice - warm and conversational
-  statement: { rate: 0.85, pitch: 1.18, volume: 0.95 },
-
-  // Questions — higher pitch, slower for emphasis, encourages engagement
-  question: { rate: 0.78, pitch: 1.32, volume: 0.98 },
-
-  // Encouragement — warm, upbeat, excited to support learning
-  encouragement: { rate: 0.90, pitch: 1.35, volume: 1.0 },
-
-  // Emphasis on key numbers/words — slower, clearer, friendly
-  emphasis: { rate: 0.72, pitch: 1.25, volume: 0.98 },
-
-  // Thinking prompt — gentle, inviting, curious
-  thinking: { rate: 0.80, pitch: 1.15, volume: 0.92 },
-
-  // Celebration — excited, faster, joyful
-  celebration: { rate: 0.98, pitch: 1.42, volume: 1.0 },
-
-  // Gentle instruction — clear and encouraging
-  instruction: { rate: 0.82, pitch: 1.20, volume: 0.95 },
-};
-
-// Map our pedagogical styles to ElevenLabs emotional settings
-const getElevenLabsSettings = (speechStyle) => {
-  // MAXIMUM HUMANIZATION (optimized for eleven_multilingual_v2):
-  // - Lower stability (~0.20-0.30): Allows natural breathing, vocal fry, and emotive inflection
-  // - Lower similarity_boost (~0.50-0.65): Removes all robotic artifacts and rigidity
-  // - Moderate style (~0.30-0.50): Adds warmth without breaking the voice
-  switch (speechStyle) {
-    case 'celebration':
-      return { stability: 0.12, similarity_boost: 0.45, style: 0.75, use_speaker_boost: true };
-    case 'encouragement':
-      return { stability: 0.16, similarity_boost: 0.50, style: 0.65, use_speaker_boost: true };
-    case 'question':
-      return { stability: 0.20, similarity_boost: 0.55, style: 0.55, use_speaker_boost: true };
-    case 'emphasis':
-      return { stability: 0.16, similarity_boost: 0.50, style: 0.60, use_speaker_boost: true };
-    case 'thinking':
-      return { stability: 0.24, similarity_boost: 0.60, style: 0.35, use_speaker_boost: true };
-    default: // statement, instruction
-      return { stability: 0.20, similarity_boost: 0.55, style: 0.50, use_speaker_boost: true };
-  }
-};
-
 export async function getAudioUrl(text, style) {
-  // 1. Check if we have a pre-generated static audio file for this exact text
+  // Check if we have a local audio file for this text
   if (audioMap && audioMap[text]) {
-    // Return the static asset URL
     const url = audioMap[text];
-    console.log(`[Audio] Found in map: "${text.substring(0, 50)}..." → ${url}`);
+    console.log(`[Audio] Found local audio: "${text.substring(0, 50)}..." → ${url}`);
     return url;
   }
 
-  // No external API calls - use Web Speech API only
-  console.log(`[Audio] Using Web Speech API for: "${text.substring(0, 50)}..."`);
-  return null; // Signal to use Web Speech API fallback
+  // No local audio available
+  console.log(`[Audio] No local audio for: "${text.substring(0, 50)}..."`);
+  return null;
 }
 
 // ─── Core: speak a single text ──────────────────
@@ -137,34 +83,12 @@ export function speak(text, enabled = true, style = 'statement') {
 
         console.log(`[Audio] Playing audio URL: ${audioUrl}`);
         await currentAudio.play();
-        return;
+      } else {
+        // No local audio file - skip this segment
+        console.log(`[Audio] No local audio file for: "${text.substring(0, 50)}..."`);
+        isSpeaking = false;
+        resolve();
       }
-
-      // Fallback: Use Web Speech API
-      console.log(`[Audio] Using Web Speech API for: "${text.substring(0, 50)}..."`);
-      window.speechSynthesis?.cancel();
-      
-      const speechStyle = SPEECH_STYLES[style] || SPEECH_STYLES.statement;
-      const utterance = new SpeechSynthesisUtterance(text);
-      
-      utterance.lang = 'en-US';
-      utterance.rate = speechStyle.rate;
-      utterance.pitch = speechStyle.pitch;
-      utterance.volume = speechStyle.volume;
-
-      utterance.onend = () => {
-        console.log(`[Audio] Web Speech ended`);
-        isSpeaking = false;
-        resolve();
-      };
-
-      utterance.onerror = (e) => {
-        console.error(`[Audio] Web Speech error:`, e);
-        isSpeaking = false;
-        resolve();
-      };
-
-      window.speechSynthesis.speak(utterance);
 
     } catch (error) {
       console.error(`[Audio] Error in speak():`, error);
@@ -279,13 +203,8 @@ export function narrate(segments, enabled = true) {
 
 // ─── Stop all narration ─────────────────────────
 export function stopNarration() {
-  playId++; // Invalidate any pending ElevenLabs fetches
+  playId++; // Invalidate any pending audio fetches
   currentQueue = null;
-  
-  // Cancel Web Speech API
-  if (window.speechSynthesis) {
-    window.speechSynthesis.cancel();
-  }
   
   // Stop current audio element
   if (currentAudio) {
@@ -295,7 +214,7 @@ export function stopNarration() {
   }
   
   isSpeaking = false;
-  console.log('[Audio] Narration stopped');
+  console.log('[Audio] All narration stopped');
 }
 
 // ─── Simple tone generation using AudioContext ──

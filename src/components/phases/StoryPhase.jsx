@@ -8,6 +8,18 @@ export const StoryPhase = ({ onComplete }) => {
   const panel = storyContent.panels[currentPanel];
   const progressPercent = ((currentPanel + 1) / storyContent.panels.length) * 100;
 
+  // Map visual identifiers to image paths
+  const getImagePath = (visual) => {
+    const imageMap = {
+      characters_stickers: '/assets/images/ChatGPT Image.png',
+      place_value_chart_compare: '/assets/images/ChatGPT Image May 28, 2026, 12_14_16 PM.png',
+      alligator_greater: '/assets/images/ChatGPT Image May 28, 2026, 12_16_15 PM.png',
+      alligator_less: '/assets/images/ChatGPT Image May 28, 2026, 12_17_05 PM.png',
+      equals_sign: '/assets/images/ChatGPT Image May 28, 2026, 12_46_59 PM.png'
+    };
+    return imageMap[visual] || '/assets/images/mascot.png';
+  };
+
   // Narrate when panel changes
   useEffect(() => {
     stopNarration();
@@ -45,7 +57,7 @@ export const StoryPhase = ({ onComplete }) => {
       {/* Story Card */}
       <div className="story-card">
         <div className="story-image-container">
-          <img src="/assets/images/playground.png" alt="Story illustration" />
+          <img src={getImagePath(panel.visual)} alt="Story illustration" />
         </div>
 
         <div className="story-content-box">

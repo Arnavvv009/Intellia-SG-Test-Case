@@ -38,10 +38,10 @@ const phrases = [
     { text: "What if there's a magical trick using place value?", style: 'encouragement' },
     
     // Story Phase
-    { text: "Alex has one hundred and twenty-six stickers. John has eighty-nine stickers.", style: 'statement' },
+    { text: "Emma has one hundred and twenty-six stickers. Lucas has eighty-nine stickers.", style: 'statement' },
     { text: "Who has more? To find out, we need to compare the numbers!", style: 'question' },
     { text: "Let us look at the place value chart. We always compare the hundreds first.", style: 'instruction' },
-    { text: "Alex has one hundred. John has zero hundreds.", style: 'emphasis' },
+    { text: "Emma has one hundred. Lucas has zero hundreds.", style: 'emphasis' },
     { text: "One is more than zero, so one hundred and twenty-six is greater than eighty-nine.", style: 'statement' },
     { text: "We write it like this — one hundred and twenty-six, greater than, eighty-nine!", style: 'celebration' },
     { text: "See the symbol? It looks like the mouth of a hungry alligator!", style: 'statement' },
