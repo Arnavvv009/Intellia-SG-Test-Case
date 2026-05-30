@@ -1,0 +1,2 @@
+# Pre-generated ElevenLabs .mp3 files go here.
+# Run `node scripts/generate_audio.js` to populate this folder.

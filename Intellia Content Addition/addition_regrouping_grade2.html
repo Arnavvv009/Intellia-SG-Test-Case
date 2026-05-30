@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Addition with Regrouping — Grade 2 Math</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg1:#130830;--bg2:#0d0520;--bg3:#1e0d4a;
+  --amber:#fbbf24;--orange:#f97316;--amber2:#f59e0b;
+  --card:rgba(255,255,255,0.07);--card2:rgba(255,255,255,0.12);
+  --green:#22c55e;--red:#ef4444;--blue:#3b82f6;--purple:#a855f7;
+  --text:#fff;--muted:rgba(255,255,255,0.65);--hint:rgba(255,255,255,0.35);
+}
+html,body{height:100%;font-family:'Poppins',sans-serif}
+body{
+  background:radial-gradient(ellipse at 20% 50%,#2d1b69 0%,#1a0b3d 40%,#0d0520 100%);
+  min-height:100vh;color:var(--text);overflow-x:hidden
+}
+.app{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* ---- PARTICLES ---- */
+.particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;border-radius:50%;background:#fbbf24;animation:floatStar linear infinite}
+@keyframes floatStar{
+  0%{transform:translateY(100vh) rotate(0deg);opacity:0}
+  10%{opacity:var(--op)}
+  90%{opacity:var(--op)}
+  100%{transform:translateY(-20px) rotate(360deg);opacity:0}
+}
+
+/* ---- TOP STEPPER ---- */
+.stepper{
+  display:flex;align-items:center;justify-content:center;gap:0;
+  background:rgba(0,0,0,0.35);backdrop-filter:blur(12px);
+  border-radius:50px;padding:10px 20px;margin:16px auto;
+  max-width:700px;position:relative;z-index:10;
+}
+.step{display:flex;align-items:center;gap:6px;cursor:default}
+.step-circle{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;
+  transition:all .3s;
+}
+.step-circle.done{background:var(--green)}
+.step-circle.active{background:var(--amber);color:#1a0b3d}
+.step-circle.pending{background:rgba(255,255,255,0.15);color:var(--muted);font-size:11px}
+.step-label{font-size:12px;color:var(--muted);font-family:'Nunito',sans-serif;font-weight:700;white-space:nowrap}
+.step-label.active{color:var(--amber)}
+.step-label.done{color:var(--green)}
+.step-connector{width:32px;height:2px;background:rgba(255,255,255,0.2);margin:0 4px}
+.step-connector.done{background:var(--green)}
+.home-btn{
+  position:fixed;top:16px;left:16px;z-index:20;
+  background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.2);
+  color:#fff;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;
+  padding:8px 16px;border-radius:24px;cursor:pointer;backdrop-filter:blur(8px);
+  transition:all .2s;display:flex;align-items:center;gap:6px
+}
+.home-btn:hover{background:rgba(255,255,255,0.1)}
+
+/* ---- CARDS ---- */
+.card{
+  background:var(--card);border:1px solid rgba(255,255,255,0.1);
+  border-radius:20px;padding:28px;position:relative;z-index:1
+}
+.card-elevated{background:rgba(30,13,74,0.8);border:1px solid rgba(255,255,255,0.15)}
+
+/* ---- BUTTONS ---- */
+.btn-primary{
+  background:linear-gradient(135deg,#f59e0b,#f97316);
+  color:#1a0b3d;font-weight:800;font-family:'Nunito',sans-serif;
+  border:none;border-radius:14px;padding:16px 40px;font-size:1.05rem;
+  cursor:pointer;transition:all .2s;
+  box-shadow:0 4px 24px rgba(249,115,22,0.4);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(249,115,22,0.6)}
+.btn-primary:active{transform:translateY(0)}
+.btn-secondary{
+  background:rgba(255,255,255,0.1);color:#fff;
+  font-weight:700;font-family:'Nunito',sans-serif;
+  border:1px solid rgba(255,255,255,0.2);border-radius:14px;
+  padding:14px 32px;font-size:0.95rem;cursor:pointer;transition:all .2s
+}
+.btn-secondary:hover{background:rgba(255,255,255,0.18)}
+.btn-green{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;border-radius:14px;padding:14px 32px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;font-size:1rem;transition:all .2s}
+.btn-green:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(34,197,94,0.4)}
+
+/* ---- MASCOT ---- */
+.mascot-wrap{display:flex;align-items:flex-end;gap:10px;margin-bottom:20px}
+.mascot-circle{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,#f59e0b,#f97316);
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;flex-shrink:0;box-shadow:0 4px 16px rgba(249,115,22,0.4)
+}
+.mascot-bubble{
+  background:rgba(255,255,255,0.95);color:#1a0b3d;
+  border-radius:16px 16px 16px 4px;padding:10px 16px;
+  font-size:14px;font-weight:600;font-family:'Nunito',sans-serif;
+  box-shadow:0 4px 16px rgba(0,0,0,0.2)
+}
+
+/* ---- PHASE TRANSITIONS ---- */
+.phase-wrap{animation:phaseIn .45s ease-out;padding-top:8px}
+@keyframes phaseIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* ---- INTRO SCREEN ---- */
+.intro-title{
+  font-family:'Nunito',sans-serif;font-size:clamp(2rem,5vw,3.2rem);
+  font-weight:900;text-align:center;margin-bottom:4px
+}
+.intro-title span{color:var(--amber)}
+.journey-box{
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);
+  border-radius:18px;padding:20px 24px;
+}
+.journey-steps{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:12px}
+.journey-step{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.journey-step strong{color:#fff;font-family:'Nunito',sans-serif}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.feature-card{
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);
+  border-radius:14px;padding:16px;text-align:center
+}
+.feature-icon{font-size:28px;margin-bottom:8px}
+.feature-label{font-size:13px;color:var(--muted);font-family:'Nunito',sans-serif;font-weight:700}
+
+/* ---- WONDER ---- */
+.wonder-question-card{
+  background:rgba(30,13,74,0.9);border:1px solid rgba(255,255,255,0.15);
+  border-radius:20px;padding:36px;text-align:center;
+}
+.wonder-icon{font-size:48px;margin-bottom:16px;display:block}
+.wonder-main{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(1.1rem,3vw,1.5rem);line-height:1.4;margin-bottom:12px}
+.wonder-sub{font-style:italic;color:var(--muted);font-size:0.95rem}
+.wonder-bg-circle{
+  width:120px;height:120px;border-radius:50%;
+  background:rgba(168,85,247,0.3);border:2px solid rgba(168,85,247,0.5);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 24px;
+  font-size:52px
+}
+
+/* ---- STORY ---- */
+.progress-bar-wrap{height:6px;background:rgba(255,255,255,0.1);border-radius:3px;margin-bottom:16px}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--amber),var(--orange));border-radius:3px;transition:width .4s ease}
+.story-img{
+  width:100%;height:220px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(168,85,247,0.3),rgba(59,130,246,0.3));
+  display:flex;align-items:center;justify-content:center;font-size:80px;
+  margin-bottom:20px;border:1px solid rgba(255,255,255,0.1)
+}
+.story-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.25rem;color:var(--amber);margin-bottom:12px}
+.story-text{line-height:1.7;font-size:0.95rem;color:rgba(255,255,255,0.9);margin-bottom:16px}
+.story-highlight{
+  background:rgba(30,13,74,0.8);border:1px solid rgba(251,191,36,0.3);
+  border-radius:12px;padding:14px 20px;text-align:center;
+  font-family:'Nunito',sans-serif;font-weight:800;color:var(--amber);font-size:1.05rem;
+  margin-bottom:16px
+}
+.dot-nav{display:flex;gap:8px;justify-content:center;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);transition:all .2s}
+.dot.active{background:var(--amber);width:24px;border-radius:5px}
+.story-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+
+/* ---- SIMULATE ---- */
+.station-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.station-tab{
+  padding:8px 18px;border-radius:12px;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;
+  cursor:pointer;transition:all .2s;border:1px solid rgba(255,255,255,0.15);
+  background:rgba(255,255,255,0.07);color:var(--muted)
+}
+.station-tab.active{background:linear-gradient(135deg,#f59e0b,#f97316);color:#1a0b3d;border-color:transparent}
+.sim-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.2rem;color:var(--amber);margin-bottom:6px}
+.sim-desc{font-size:13px;color:var(--muted);margin-bottom:20px}
+.hint-box{
+  background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.25);
+  border-radius:12px;padding:12px 18px;font-size:13px;color:rgba(255,255,255,0.85);
+  margin-bottom:20px;display:flex;align-items:center;gap:10px
+}
+/* Station A blocks */
+.blocks-counter{
+  width:120px;height:120px;border-radius:50%;
+  border:4px solid var(--amber);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin:0 auto 8px;
+}
+.blocks-counter-num{font-family:'Nunito',sans-serif;font-weight:900;font-size:2.5rem;color:var(--amber)}
+.blocks-counter-word{font-size:11px;color:var(--muted);text-align:center}
+.blocks-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:280px;margin:0 auto 8px}
+.block-cell{
+  width:48px;height:48px;border-radius:8px;
+  border:2px solid rgba(255,255,255,0.2);
+  cursor:pointer;transition:all .2s;background:rgba(255,255,255,0.05);
+}
+.block-cell.filled{background:var(--amber);border-color:var(--amber);box-shadow:0 0 8px rgba(251,191,36,0.4)}
+.block-cell.filled.bundle-anim{animation:bundlePulse .5s ease-out}
+@keyframes bundlePulse{0%{transform:scale(1.3)}50%{transform:scale(0.8)}100%{transform:scale(1)}}
+.tens-row{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.ten-rod{
+  width:40px;height:80px;background:linear-gradient(180deg,var(--orange),var(--amber2));
+  border-radius:8px;display:flex;flex-direction:column;gap:3px;padding:4px;
+  align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(249,115,22,0.3)
+}
+.ten-rod-unit{width:28px;height:5px;background:rgba(255,255,255,0.4);border-radius:2px}
+/* Station B */
+.hto-table{border-collapse:collapse;margin:0 auto}
+.hto-table th{
+  width:60px;height:44px;text-align:center;
+  background:rgba(251,191,36,0.2);color:var(--amber);
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;
+  border:2px solid rgba(251,191,36,0.3)
+}
+.hto-table td{
+  width:60px;height:68px;text-align:center;
+  font-family:'Nunito',sans-serif;font-weight:900;font-size:2rem;color:#fff;
+  border:2px solid rgba(255,255,255,0.15);
+}
+.hto-table td.highlight-t{background:rgba(168,85,247,0.3);color:#d8b4fe}
+.compare-btns{display:flex;gap:12px;justify-content:center;margin:20px 0}
+.compare-btn{
+  width:72px;height:72px;border-radius:16px;font-size:1.6rem;font-weight:900;
+  font-family:'Nunito',sans-serif;cursor:pointer;border:none;transition:all .2s;
+}
+.compare-btn.gt{background:#3b82f6;color:#fff}
+.compare-btn.lt{background:#a855f7;color:#fff}
+.compare-btn.eq{background:#22c55e;color:#fff}
+.compare-btn:hover{transform:scale(1.08)}
+.compare-btn.selected{transform:scale(1.15);box-shadow:0 0 0 4px rgba(255,255,255,0.4)}
+/* Station C */
+.carry-layout{font-family:'Nunito',sans-serif;font-weight:900;font-size:2.5rem;text-align:center}
+.carry-row{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:4px 0}
+.carry-digit{
+  width:64px;height:68px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid rgba(255,255,255,0.15);font-size:2.2rem
+}
+.carry-digit.active-col{background:rgba(251,191,36,0.2);border-color:rgba(251,191,36,0.5)}
+.carry-result{border-top:3px solid rgba(255,255,255,0.5);padding-top:8px;margin-top:4px}
+.carry-box{
+  width:40px;height:40px;border-radius:8px;background:rgba(168,85,247,0.4);
+  border:2px solid rgba(168,85,247,0.6);font-size:1.4rem;
+  display:flex;align-items:center;justify-content:center;color:#d8b4fe;
+  transition:transform .4s ease,opacity .4s;
+}
+.carry-box.fly{animation:carryFly .8s ease forwards}
+@keyframes carryFly{
+  0%{transform:translateY(0) scale(1)}
+  40%{transform:translateY(-60px) scale(1.3);opacity:1}
+  100%{transform:translateY(-80px) translateX(-16px) scale(0.8);opacity:0.6}
+}
+/* Station D */
+.check-problem{
+  background:rgba(30,13,74,0.8);border:1px solid rgba(255,255,255,0.15);
+  border-radius:16px;padding:24px;text-align:center;margin-bottom:20px
+}
+.check-eq{font-family:'Nunito',sans-serif;font-weight:900;font-size:2rem;margin-bottom:8px}
+.check-verdict{font-size:14px;color:var(--muted)}
+.check-choice-btns{display:flex;gap:12px;justify-content:center}
+.check-choice-btn{
+  padding:14px 32px;border-radius:12px;font-family:'Nunito',sans-serif;
+  font-weight:800;font-size:1rem;cursor:pointer;border:none;transition:all .2s
+}
+.check-choice-btn.correct-btn{background:#22c55e;color:#fff}
+.check-choice-btn.wrong-btn{background:#ef4444;color:#fff}
+.check-choice-btn:hover{transform:scale(1.04)}
+
+/* ---- PLAY PHASE ---- */
+.world-card{
+  background:rgba(30,13,74,0.7);border:1px solid rgba(255,255,255,0.12);
+  border-radius:20px;padding:28px;text-align:center;transition:all .2s;
+  position:relative
+}
+.world-card:not(.locked):hover{border-color:rgba(251,191,36,0.4);transform:translateY(-2px)}
+.world-card.locked{opacity:0.55;cursor:not-allowed}
+.world-icon{font-size:44px;margin-bottom:12px;display:block}
+.world-name{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.3rem;margin-bottom:4px}
+.world-range{font-size:13px;color:var(--muted);margin-bottom:16px}
+.lock-badge{
+  position:absolute;top:16px;right:16px;font-size:20px
+}
+/* HUD */
+.hud{
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(0,0,0,0.3);border-radius:16px;padding:12px 20px;margin-bottom:16px
+}
+.hud-stars{display:flex;align-items:center;gap:6px;font-family:'Nunito',sans-serif;font-weight:800;font-size:1.1rem}
+.hud-hearts{display:flex;gap:6px;font-size:1.3rem}
+.hud-streak{display:flex;align-items:center;gap:4px;font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;color:#f97316}
+.q-progress{margin-bottom:20px}
+.q-progress-label{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:6px}
+.q-bar-track{height:8px;background:rgba(255,255,255,0.1);border-radius:4px}
+.q-bar-fill{height:100%;background:linear-gradient(90deg,var(--amber),var(--orange));border-radius:4px;transition:width .4s}
+/* Question card */
+.q-card{background:rgba(30,13,74,0.85);border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:28px}
+.q-text{font-family:'Nunito',sans-serif;font-weight:800;font-size:1.2rem;text-align:center;margin-bottom:24px;line-height:1.5}
+.mcq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mcq-btn{
+  padding:20px;border-radius:14px;background:rgba(255,255,255,0.08);
+  border:2px solid rgba(255,255,255,0.15);font-family:'Nunito',sans-serif;
+  font-weight:800;font-size:1.4rem;color:#fff;cursor:pointer;transition:all .2s;
+}
+.mcq-btn:hover{background:rgba(255,255,255,0.15);border-color:var(--amber)}
+.mcq-btn.correct{background:rgba(34,197,94,0.2);border-color:var(--green)}
+.mcq-btn.wrong{background:rgba(239,68,68,0.2);border-color:var(--red)}
+.fill-display{
+  width:100%;background:rgba(0,0,0,0.3);border:2px solid rgba(255,255,255,0.2);
+  border-radius:14px;padding:20px;text-align:center;
+  font-family:'Nunito',sans-serif;font-weight:900;font-size:2rem;color:var(--amber);
+  margin-bottom:16px;min-height:72px;letter-spacing:2px
+}
+.numpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:280px;margin:0 auto 16px}
+.numpad-btn{
+  padding:14px;border-radius:12px;background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.2);font-family:'Nunito',sans-serif;
+  font-weight:800;font-size:1.2rem;color:#fff;cursor:pointer;transition:all .15s
+}
+.numpad-btn:hover{background:rgba(255,255,255,0.2)}
+.numpad-btn.clear{color:#ef4444}
+.tf-btns{display:flex;gap:16px;justify-content:center}
+.tf-btn{
+  padding:18px 40px;border-radius:14px;font-family:'Nunito',sans-serif;
+  font-weight:800;font-size:1.1rem;cursor:pointer;border:none;transition:all .2s
+}
+.tf-btn.yes{background:#22c55e;color:#fff}
+.tf-btn.no{background:#ef4444;color:#fff}
+.tf-btn:hover{transform:scale(1.06)}
+/* Feedback modal */
+.feedback-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.65);
+  display:flex;align-items:center;justify-content:center;z-index:100;
+  animation:fadeIn .2s ease
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.feedback-card{
+  border-radius:24px;padding:40px 48px;text-align:center;
+  max-width:420px;width:90%;animation:popIn .3s cubic-bezier(0.34,1.56,0.64,1)
+}
+@keyframes popIn{from{transform:scale(0.7);opacity:0}to{transform:scale(1);opacity:1}}
+.feedback-card.correct{background:linear-gradient(135deg,#16a34a,#15803d)}
+.feedback-card.wrong{background:linear-gradient(135deg,#dc2626,#b91c1c)}
+.feedback-emoji{font-size:52px;margin-bottom:12px}
+.feedback-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.8rem;margin-bottom:8px}
+.feedback-exp{font-size:0.95rem;opacity:0.9;line-height:1.5;margin-bottom:24px}
+/* XP toast */
+.xp-toast{
+  position:fixed;top:80px;right:24px;z-index:200;
+  background:var(--amber);color:#1a0b3d;
+  font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;
+  padding:8px 20px;border-radius:24px;
+  animation:xpFloat 1.4s ease-out forwards
+}
+@keyframes xpFloat{
+  0%{opacity:1;transform:translateY(0)}
+  100%{opacity:0;transform:translateY(-72px)}
+}
+/* World complete */
+.world-complete{text-align:center;padding:40px 20px}
+.wc-stars{font-size:3rem;margin-bottom:12px}
+.wc-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:2rem;color:var(--amber);margin-bottom:8px}
+.wc-score{font-size:1.1rem;color:var(--muted);margin-bottom:24px}
+/* Reflect */
+.reflect-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px}
+.stat-card{
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);
+  border-radius:16px;padding:16px;text-align:center
+}
+.stat-num{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.8rem;color:var(--amber)}
+.stat-label{font-size:12px;color:var(--muted);margin-top:4px}
+.learned-cards{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.learned-card{
+  background:rgba(30,13,74,0.8);border:1px solid rgba(168,85,247,0.25);
+  border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:12px;
+  font-size:0.95rem;line-height:1.5
+}
+.learned-num{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,var(--amber),var(--orange));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Nunito',sans-serif;font-weight:900;color:#1a0b3d;flex-shrink:0
+}
+.badge-card{
+  background:linear-gradient(135deg,rgba(168,85,247,0.3),rgba(59,130,246,0.3));
+  border:1px solid rgba(168,85,247,0.4);border-radius:20px;
+  padding:24px;text-align:center;margin-bottom:24px
+}
+.badge-icon{font-size:56px;margin-bottom:8px;display:block}
+.badge-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;color:var(--amber)}
+/* Game over */
+.gameover{text-align:center;padding:40px 20px}
+
+/* ---- RESPONSIVE ---- */
+@media(max-width:600px){
+  .mcq-grid{grid-template-columns:1fr}
+  .stepper{flex-wrap:wrap;gap:4px}
+  .step-connector{display:none}
+  .step-label{display:none}
+  .feature-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="app" id="app">
+  <!-- Rendered by JS -->
+</div>
+
+<script>
+// ============================================================
+// DATA & ENGINE
+// ============================================================
+
+const PHASES = ['intro','wonder','story','simulate','play','reflect'];
+const PHASE_META = {
+  intro:    {label:'Home',     icon:'🏠'},
+  wonder:   {label:'Wonder',   icon:'🔮'},
+  story:    {label:'Story',    icon:'📖'},
+  simulate: {label:'Simulate', icon:'✏️'},
+  play:     {label:'Play',     icon:'🎮'},
+  reflect:  {label:'Reflect',  icon:'📋'},
+};
+const WORDS = ['zero','one','two','three','four','five','six','seven','eight','nine',
+  'ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen',
+  'twenty','twenty-one','twenty-two','twenty-three','twenty-four','twenty-five',
+  'twenty-six','twenty-seven','twenty-eight','twenty-nine','thirty',
+  'thirty-one','thirty-two','thirty-three','thirty-four','thirty-five',
+  'thirty-six','thirty-seven','thirty-eight','thirty-nine','forty',
+  'forty-one','forty-two','forty-three','forty-four','forty-five',
+  'forty-six','forty-seven','forty-eight','forty-nine','fifty',
+  'fifty-one','fifty-two','fifty-three','fifty-four','fifty-five',
+  'fifty-six','fifty-seven','fifty-eight','fifty-nine','sixty',
+  'sixty-one','sixty-two','sixty-three','sixty-four','sixty-five',
+  'sixty-six','sixty-seven','sixty-eight','sixty-nine','seventy',
+  'seventy-one','seventy-two','seventy-three','seventy-four','seventy-five',
+  'seventy-six','seventy-seven','seventy-eight','seventy-nine','eighty',
+  'eighty-one','eighty-two','eighty-three','eighty-four','eighty-five',
+  'eighty-six','eighty-seven','eighty-eight','eighty-nine','ninety',
+  'ninety-one','ninety-two','ninety-three','ninety-four','ninety-five',
+  'ninety-six','ninety-seven','ninety-eight','ninety-nine','one hundred'];
+
+// ---------- Question Engine ----------
+function buildWorld1Pool() {
+  // 2-digit + 1-digit with regrouping; ones sum >= 10; total <= 99
+  const pool = [];
+  for (let a = 10; a <= 90; a++) {
+    for (let b = 1; b <= 9; b++) {
+      if ((a % 10 + b) >= 10 && (a + b) <= 99) {
+        pool.push({ a, b, answer: a + b, type: 'mcq', world: 1 });
+      }
+    }
+  }
+  return pool;
+}
+function buildWorld2Pool() {
+  // 2-digit + 2-digit with regrouping; sum <= 100
+  const pool = [];
+  for (let a = 10; a <= 89; a++) {
+    for (let b = 10; b <= 89; b++) {
+      if ((a % 10 + b % 10) >= 10 && (a + b) <= 100 && a !== b) {
+        pool.push({ a, b, answer: a + b, type: 'mcq', world: 2 });
+      }
+    }
+  }
+  return pool;
+}
+function buildWorld3Pool() {
+  // Missing addend + story problems
+  const raw = [
+    {a:47,b:null,ans:83,miss:36,story:null},
+    {a:55,b:null,ans:92,miss:37,story:null},
+    {a:36,b:null,ans:75,miss:39,story:null},
+    {a:63,b:null,ans:91,miss:28,story:null},
+    {a:28,b:null,ans:65,miss:37,story:null},
+    {a:null,b:null,ans:null,miss:null,story:{q:"Riya has 38 bangles. She buys 47 more. How many does she have now?",ans:85,a:38,b:47}},
+    {a:null,b:null,ans:null,miss:null,story:{q:"A bakery made 56 cookies in the morning and 37 in the afternoon. How many cookies in all?",ans:93,a:56,b:37}},
+    {a:null,b:null,ans:null,miss:null,story:{q:"Aditya collected 49 stamps. His friend gave him 34 more. How many stamps total?",ans:83,a:49,b:34}},
+    {a:null,b:null,ans:null,miss:null,story:{q:"There are 65 students in the hall. 28 more students enter. How many students are there now?",ans:93,a:65,b:28}},
+    {a:29,b:null,ans:58,miss:29,story:null},
+    {a:44,b:null,ans:83,miss:39,story:null},
+    {a:null,b:null,ans:null,miss:null,story:{q:"Priya saved 27 dollars and then earned 46 more. How much does she have?",ans:73,a:27,b:46}},
+    {a:null,b:null,ans:null,miss:null,story:{q:"58 red marbles and 35 blue marbles. How many marbles altogether?",ans:93,a:58,b:35}},
+    {a:73,b:null,ans:92,miss:19,story:null},
+    {a:16,b:null,ans:55,miss:39,story:null},
+    {a:null,b:null,ans:null,miss:null,story:{q:"A train has 67 passengers. At the station 26 more board. How many passengers now?",ans:93,a:67,b:26}},
+    {a:38,b:null,ans:77,miss:39,story:null},
+    {a:null,b:null,ans:null,miss:null,story:{q:"Wei Ming had 45 stickers. He got 38 more from his teacher. How many stickers does he have?",ans:83,a:45,b:38}},
+    {a:57,b:null,ans:94,miss:37,story:null},
+  ];
+  return raw;
+}
+
+const W1_POOL = buildWorld1Pool();
+const W2_POOL = buildWorld2Pool();
+const W3_POOL = buildWorld3Pool();
+
+function mulberry32(seed) {
+  return function() {
+    let t = seed += 0x6D2B79F5;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function shuffleSeeded(arr, rng) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function makeDistractors(correct, a, b) {
+  const d = new Set();
+  d.add(correct - 1); d.add(correct + 1); d.add(correct - 10); d.add(correct + 10);
+  // Forgot carry:
+  const noCarry = (a % 10 + b % 10) % 10 + Math.floor(a/10)*10 + Math.floor(b/10)*10;
+  d.add(noCarry);
+  // Swapped result:
+  const tens = Math.floor(correct/10), ones = correct%10;
+  d.add(ones*10+tens);
+  const result = [...d].filter(x=>x!==correct&&x>0&&x<=100).slice(0,3);
+  while(result.length<3) result.push(correct + (result.length+2)*3);
+  return result.slice(0,3).sort(()=>Math.random()-0.5);
+}
+function buildSession(worldId) {
+  const seed = Date.now();
+  const rng = mulberry32(seed);
+  if (worldId===1) {
+    const picked = shuffleSeeded(W1_POOL, rng).slice(0,8);
+    return picked.map((q,i)=>{
+      const opts = makeDistractors(q.answer, q.a, q.b);
+      const allOpts = shuffleSeeded([q.answer,...opts], mulberry32(seed+i));
+      return {id:`w1_${q.a}_${q.b}`,type:'mcq',world:1,a:q.a,b:q.b,answer:q.answer,options:allOpts,
+        question:`What is ${q.a} + ${q.b}?`,
+        explanation:`${q.a%10} + ${q.b%10} = ${q.a%10+q.b%10}. Since that's 10 or more, we carry 1 ten! So ${q.a} + ${q.b} = ${q.answer}.`};
+    });
+  }
+  if (worldId===2) {
+    const picked = shuffleSeeded(W2_POOL, rng).slice(0,8);
+    const types = ['mcq','mcq','mcq','fill','fill','mcq','tf','mcq'];
+    return picked.map((q,i)=>{
+      const t = types[i];
+      const opts = makeDistractors(q.answer, q.a, q.b);
+      const allOpts = shuffleSeeded([q.answer,...opts], mulberry32(seed+i));
+      const carryOnes = q.a%10+q.b%10;
+      const exp = `Ones: ${q.a%10} + ${q.b%10} = ${carryOnes}. Carry the 1! Tens: ${Math.floor(q.a/10)} + ${Math.floor(q.b/10)} + 1 = ${Math.floor(q.answer/10)}. Answer: ${q.answer}.`;
+      if(t==='tf'){
+        const showWrong = Math.random()>0.5;
+        const shown = showWrong ? q.answer-10 : q.answer;
+        return {id:`w2_${q.a}_${q.b}`,type:'tf',world:2,a:q.a,b:q.b,answer:!showWrong,
+          question:`Is this correct?\n${q.a} + ${q.b} = ${shown}`,explanation:exp};
+      }
+      return {id:`w2_${q.a}_${q.b}`,type:t,world:2,a:q.a,b:q.b,answer:q.answer,options:allOpts,
+        question:`What is ${q.a} + ${q.b}?`,explanation:exp};
+    });
+  }
+  if (worldId===3) {
+    const picked = shuffleSeeded(W3_POOL, rng).slice(0,8);
+    return picked.map((q,i)=>{
+      if(q.story){
+        const opts = makeDistractors(q.story.ans, q.story.a, q.story.b);
+        const allOpts = shuffleSeeded([q.story.ans,...opts], mulberry32(seed+i));
+        return {id:`w3_story_${i}`,type:'mcq',world:3,a:q.story.a,b:q.story.b,answer:q.story.ans,options:allOpts,
+          question:q.story.q,
+          explanation:`${q.story.a} + ${q.story.b}: Ones ${q.story.a%10}+${q.story.b%10}=${q.story.a%10+q.story.b%10}, carry 1. Tens ${Math.floor(q.story.a/10)}+${Math.floor(q.story.b/10)}+1=${Math.floor(q.story.ans/10)}. Answer: ${q.story.ans}.`};
+      }
+      const opts = makeDistractors(q.miss, 0, 0);
+      const allOpts = shuffleSeeded([q.miss,...opts], mulberry32(seed+i));
+      return {id:`w3_miss_${i}`,type:'mcq',world:3,a:q.a,b:null,answer:q.miss,options:allOpts,
+        question:`${q.a} + ___ = ${q.ans}`,
+        explanation:`${q.ans} - ${q.a} = ${q.miss}. The missing number is ${q.miss}.`};
+    });
+  }
+}
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {
+  phase: 'intro',
+  completedPhases: [],
+  storySlide: 0,
+  simulateStation: 'A',
+  // Station A
+  saOnes: 0, saTens: 0,
+  // Station B
+  sbPairIdx: 0, sbSelected: null, sbResult: null,
+  sbPairs: [{a:165,b:142},{a:83,b:89},{a:217,b:217},{a:56,b:64},{a:138,b:138}],
+  // Station C
+  scPairIdx: 0, scStep: 0, scFlying: false,
+  scPairs: [{a:46,b:37},{a:58,b:24},{a:67,b:15},{a:39,b:43},{a:75,b:18}],
+  // Station D
+  sdProbIdx: 0, sdProbs: [
+    {a:37,b:28,shown:65,correct:true},{a:54,b:29,shown:73,correct:false},
+    {a:46,b:37,shown:83,correct:true},{a:68,b:15,shown:73,correct:false},
+    {a:55,b:28,shown:83,correct:true},{a:39,b:46,shown:75,correct:false}
+  ], sdResult: null,
+  // Play
+  worldProgress: {1:{unlocked:true,cleared:false,bestScore:null},2:{unlocked:false,cleared:false,bestScore:null},3:{unlocked:false,cleared:false,bestScore:null}},
+  activeWorld: null,
+  questions: [], qIdx: 0, hearts: 3, stars: 0, streak: 0, mult: 1,
+  fillInput: '', feedback: null, worldPhase: 'select', // 'select'|'playing'|'worldcomplete'|'gameover'
+  totalStars: 0, questionsAnswered: 0, correctCount: 0,
+  showXp: false,
+};
+
+// ============================================================
+// RENDER
+// ============================================================
+function render() {
+  const app = document.getElementById('app');
+  let html = '';
+  if (state.phase !== 'intro') {
+    html += renderStepper();
+  }
+  if (state.phase !== 'intro') {
+    html += `<button class="home-btn" onclick="goHome()">🏠 Home</button>`;
+  }
+  switch(state.phase) {
+    case 'intro':    html += renderIntro(); break;
+    case 'wonder':   html += renderWonder(); break;
+    case 'story':    html += renderStory(); break;
+    case 'simulate': html += renderSimulate(); break;
+    case 'play':     html += renderPlay(); break;
+    case 'reflect':  html += renderReflect(); break;
+  }
+  app.innerHTML = html;
+  if (state.showXp) {
+    setTimeout(()=>{ state.showXp=false; render(); }, 1400);
+  }
+}
+
+function renderStepper() {
+  const phases = ['wonder','story','simulate','play','reflect'];
+  let h = `<div class="stepper">`;
+  phases.forEach((p,i)=>{
+    const done = state.completedPhases.includes(p);
+    const active = state.phase === p;
+    const cls = done?'done':active?'active':'pending';
+    const icon = PHASE_META[p].icon;
+    h += `<div class="step">
+      <div class="step-circle ${cls}">${done?'✓':icon}</div>
+      <span class="step-label ${cls}">${PHASE_META[p].label}</span>
+    </div>`;
+    if(i<phases.length-1) h+=`<div class="step-connector ${done||state.completedPhases.includes(phases[i+1])||active?'done':''}"></div>`;
+  });
+  h += `</div>`;
+  return h;
+}
+
+// --- INTRO ---
+function renderIntro() {
+  return `<div class="phase-wrap" style="padding-top:32px">
+    <div class="mascot-wrap" style="justify-content:center;margin-bottom:16px">
+      <div class="mascot-circle">🦉</div>
+      <div class="mascot-bubble">Ready to become an addition expert? 🌟</div>
+    </div>
+    <h1 class="intro-title">Addition with <span>Regrouping</span></h1>
+    <p style="text-align:center;color:var(--muted);font-size:0.95rem;margin-bottom:24px">
+      🦁 Singapore MOE Curriculum · Grade 2 · Numbers within 100
+    </p>
+    <p style="text-align:center;color:rgba(255,255,255,0.8);margin-bottom:28px;line-height:1.6;font-size:0.95rem">
+      Join Aditya the owl on a journey to master addition with regrouping — through stories, simulations, and exciting games!
+    </p>
+    <div class="journey-box" style="margin-bottom:20px">
+      <p style="text-align:center;color:var(--amber);font-family:'Nunito',sans-serif;font-weight:800;letter-spacing:1px;font-size:12px;margin-bottom:12px">YOUR LEARNING JOURNEY</p>
+      <div class="journey-steps">
+        ${['🔮 Wonder · Spark your curiosity','📖 Story · Hear the tale','✏️ Simulate · Explore & discover','🎮 Play · Test your skills','📋 Reflect · What did you learn?'].map(s=>`<div class="journey-step"><strong>${s.split('·')[0]}</strong><span>·${s.split('·')[1]}</span></div>`).join('')}
+      </div>
+    </div>
+    <div style="text-align:center;margin-bottom:24px">
+      <button class="btn-primary" onclick="advanceTo('wonder')">🚀 Begin Your Journey!</button>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card"><div class="feature-icon">✏️</div><div class="feature-label">Step-by-Step Carry Method</div></div>
+      <div class="feature-card"><div class="feature-icon">🧮</div><div class="feature-label">4 Interactive Simulations</div></div>
+      <div class="feature-card"><div class="feature-icon">🏆</div><div class="feature-label">3 Game Worlds</div></div>
+    </div>
+  </div>`;
+}
+
+// --- WONDER ---
+function renderWonder() {
+  return `<div class="phase-wrap" style="max-width:680px;margin:0 auto;padding-top:24px">
+    <div class="mascot-wrap">
+      <div class="mascot-circle">🦉</div>
+      <div class="mascot-bubble">Hmm… I wonder… 🤔</div>
+    </div>
+    <div class="wonder-question-card">
+      <div class="wonder-bg-circle">❓</div>
+      <p class="wonder-main">If Priya had 37 stickers and got 28 more, how would she count them all?</p>
+      <p class="wonder-sub">What if some ones become a ten? ✨</p>
+    </div>
+    <div style="text-align:center;margin-top:28px">
+      <button class="btn-primary" onclick="advanceTo('story')">✨ Let's Find Out! ✨</button>
+    </div>
+  </div>`;
+}
+
+// --- STORY ---
+const SLIDES = [
+  {
+    emoji:'🎒',
+    title:'The Sticker Collection',
+    text:'Priya had 37 stickers in her red box and 28 stickers in her blue box. She wanted to know how many she had altogether!',
+    highlight:'✨  "37 + 28 = ?"  ✨',
+    tip:'Let\'s use Tens and Ones to help! 🔢'
+  },
+  {
+    emoji:'🔢',
+    title:'Counting the Ones',
+    text:'First, Priya added the Ones: 7 ones + 8 ones = 15 ones. But 15 is more than 9! She needed to regroup.',
+    highlight:'✨  "7 + 8 = 15 ones → 1 ten and 5 ones"  ✨',
+    tip:'When ones are 10 or more, bundle them into a ten! 📦'
+  },
+  {
+    emoji:'↗️',
+    title:'Carrying the Ten',
+    text:'Priya carried 1 ten over to the Tens column. Now the Tens column had: 3 tens + 2 tens + 1 carried ten = 6 tens!',
+    highlight:'✨  "3 + 2 + 1 carry = 6 tens"  ✨',
+    tip:'The little "1" above the tens column is the carry! 🤏'
+  },
+  {
+    emoji:'🎉',
+    title:'The Answer!',
+    text:'6 tens and 5 ones = 65! Priya has 65 stickers altogether. Regrouping made it easy!',
+    highlight:'✨  "37 + 28 = 65 🎉"  ✨',
+    tip:"You've learned regrouping! Let's try it ourselves! 🦉"
+  }
+];
+function renderStory() {
+  const s = state.storySlide;
+  const slide = SLIDES[s];
+  const pct = ((s+1)/SLIDES.length)*100;
+  return `<div class="phase-wrap" style="max-width:720px;margin:0 auto;padding-top:12px">
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+    <p style="text-align:right;font-size:12px;color:var(--muted);margin-bottom:12px">${s+1} / ${SLIDES.length}</p>
+    <div class="card card-elevated">
+      <div class="story-img">${slide.emoji}</div>
+      <h2 class="story-title">${slide.title}</h2>
+      <p class="story-text">${slide.text}</p>
+      <div class="story-highlight">${slide.highlight}</div>
+      <div class="mascot-wrap">
+        <div class="mascot-circle" style="width:44px;height:44px;font-size:22px">🦉</div>
+        <div class="mascot-bubble">${slide.tip}</div>
+      </div>
+    </div>
+    <div class="story-nav">
+      <button class="btn-secondary" onclick="storyBack()" ${s===0?'style="visibility:hidden"':''}>← Back</button>
+      <div class="dot-nav">
+        ${SLIDES.map((_,i)=>`<div class="dot${i===s?' active':''}"></div>`).join('')}
+      </div>
+      <button class="${s===SLIDES.length-1?'btn-primary':'btn-secondary'}" onclick="storyNext()">
+        ${s===SLIDES.length-1?'Start Simulating! →':'Next →'}
+      </button>
+    </div>
+  </div>`;
+}
+
+// --- SIMULATE ---
+function renderSimulate() {
+  const tabs = [{id:'A',icon:'🧮',label:'Blocks'},{id:'B',icon:'🔢',label:'Compare'},{id:'C',icon:'↗️',label:'Carry'},{id:'D',icon:'✅',label:'Check'}];
+  let content = '';
+  if(state.simulateStation==='A') content = renderStationA();
+  if(state.simulateStation==='B') content = renderStationB();
+  if(state.simulateStation==='C') content = renderStationC();
+  if(state.simulateStation==='D') content = renderStationD();
+  return `<div class="phase-wrap" style="max-width:720px;margin:0 auto;padding-top:12px">
+    <div style="text-align:center;margin-bottom:16px">
+      <p style="color:var(--amber);font-family:'Nunito',sans-serif;font-weight:800;font-size:1.1rem">✏️ Simulate</p>
+      <p style="color:var(--muted);font-size:13px">Explore and discover — no wrong answers!</p>
+    </div>
+    <div class="station-tabs">
+      ${tabs.map(t=>`<button class="station-tab${state.simulateStation===t.id?' active':''}" onclick="setStation('${t.id}')">${t.icon} ${t.label}</button>`).join('')}
+    </div>
+    <div class="card card-elevated">${content}</div>
+    ${state.simulateStation==='D'?`<div style="text-align:center;margin-top:20px"><button class="btn-primary" onclick="advanceTo('play')">🎮 Start Playing! →</button></div>`:''}
+  </div>`;
+}
+
+function renderStationA() {
+  const total = state.saTens*10 + state.saOnes;
+  const word = WORDS[total]||'';
+  const filled = state.saOnes;
+  return `<div>
+    <p class="sim-title">🧮 Building with Blocks</p>
+    <p class="sim-desc">Click the squares to add unit cubes. When you reach 10 ones, watch them bundle into a ten-rod!</p>
+    <div class="hint-box">💡 Fill the frame from left to right, top to bottom. Try reaching different totals!</div>
+    <div class="blocks-counter">
+      <span class="blocks-counter-num">${total}</span>
+      <span class="blocks-counter-word">${word}</span>
+    </div>
+    <div class="blocks-grid">
+      ${Array.from({length:10},(_,i)=>`
+        <div class="block-cell${i<filled?' filled':''}" onclick="addBlock()"></div>
+      `).join('')}
+    </div>
+    <p style="text-align:center;font-size:12px;color:var(--muted);margin:8px 0">Click any square to count up</p>
+    ${state.saTens>0?`<div style="text-align:center;margin-top:4px;font-size:13px;color:var(--muted)">Ten-rods: <strong style="color:var(--orange)">${state.saTens}</strong></div>
+    <div class="tens-row">${Array.from({length:state.saTens},()=>`<div class="ten-rod">${Array.from({length:10},()=>`<div class="ten-rod-unit"></div>`).join('')}</div>`).join('')}</div>`:''}
+    <div style="text-align:center;margin-top:16px">
+      <button class="btn-secondary" onclick="resetStationA()">🔄 Reset</button>
+    </div>
+  </div>`;
+}
+
+function renderStationB() {
+  const pair = state.sbPairs[state.sbPairIdx % state.sbPairs.length];
+  const aH=Math.floor(pair.a/100),aT=Math.floor((pair.a%100)/10),aO=pair.a%10;
+  const bH=Math.floor(pair.b/100),bT=Math.floor((pair.b%100)/10),bO=pair.b%10;
+  const correct = pair.a>pair.b?'>':pair.a<pair.b?'<':'=';
+  let resultMsg = '';
+  if(state.sbResult!==null){
+    if(state.sbSelected===correct){
+      resultMsg=`<div style="text-align:center;padding:12px;background:rgba(34,197,94,0.15);border-radius:12px;color:#4ade80;font-family:'Nunito',sans-serif;font-weight:800;margin-top:12px">🎉 Correct! ${pair.a} ${correct} ${pair.b}</div>`;
+    } else {
+      resultMsg=`<div style="text-align:center;padding:12px;background:rgba(239,68,68,0.15);border-radius:12px;color:#f87171;font-family:'Nunito',sans-serif;font-weight:800;margin-top:12px">Not quite! The answer is ${pair.a} ${correct} ${pair.b}</div>`;
+    }
+  }
+  return `<div>
+    <p class="sim-title">🔢 Place Value Race</p>
+    <p class="sim-desc">Compare the two numbers using >, < or =</p>
+    <div style="display:flex;gap:20px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+      <table class="hto-table"><thead><tr><th>H</th><th>T</th><th>O</th></tr></thead><tbody><tr><td>${aH||''}</td><td class="highlight-t">${aT}</td><td>${aO}</td></tr></tbody></table>
+      <div style="font-size:2rem;font-family:'Nunito',sans-serif;font-weight:900;color:var(--muted)">?</div>
+      <table class="hto-table"><thead><tr><th>H</th><th>T</th><th>O</th></tr></thead><tbody><tr><td>${bH||''}</td><td class="highlight-t">${bT}</td><td>${bO}</td></tr></tbody></table>
+    </div>
+    <div class="compare-btns">
+      <button class="compare-btn gt${state.sbSelected==='>'?' selected':''}" onclick="selectCompare('>')">></button>
+      <button class="compare-btn lt${state.sbSelected==='<'?' selected':''}" onclick="selectCompare('<')"><</button>
+      <button class="compare-btn eq${state.sbSelected==='='?' selected':''}" onclick="selectCompare('=')">=</button>
+    </div>
+    <div style="text-align:center">
+      <button class="btn-secondary" onclick="checkCompare()">Check ✓</button>
+    </div>
+    ${resultMsg}
+    ${state.sbResult!==null?`<div style="text-align:center;margin-top:12px"><button class="btn-secondary" onclick="nextCompare()">Next Pair →</button></div>`:''}
+  </div>`;
+}
+
+function renderStationC() {
+  const pair = state.scPairs[state.scPairIdx % state.scPairs.length];
+  const {a,b} = pair;
+  const ans = a+b;
+  const onesSum = a%10+b%10;
+  const carry = onesSum>=10;
+  const onesResult = onesSum%10;
+  const tensResult = Math.floor(a/10)+Math.floor(b/10)+(carry?1:0);
+  const step = state.scStep;
+  let vis = '';
+  const showCarry = step>=2;
+  const showOnesRes = step>=2;
+  const showTens = step>=3;
+  const showResult = step>=4;
+  vis = `<div style="display:flex;justify-content:center">
+    <div>
+      ${showCarry?`<div class="carry-row" style="padding-bottom:2px">
+        <div style="width:64px"></div>
+        <div class="carry-box${state.scFlying?' fly':''}" style="width:32px;height:32px;font-size:1.1rem;visibility:${carry?'visible':'hidden'}">1</div>
+        <div style="width:64px"></div>
+      </div>`:''}
+      <div class="carry-row">
+        <div style="color:var(--muted);font-size:0.75rem;margin-right:8px">T</div>
+        <div class="carry-digit${step===0||step===3?' active-col':''}">${Math.floor(a/10)}</div>
+        <div style="width:8px"></div>
+        <div class="carry-digit${step===0||step===1?' active-col':''}">${a%10}</div>
+      </div>
+      <div class="carry-row">
+        <div style="color:var(--muted);font-size:0.8rem;margin-right:8px">+</div>
+        <div class="carry-digit${step===3?' active-col':''}">${Math.floor(b/10)}</div>
+        <div style="width:8px"></div>
+        <div class="carry-digit${step===1?' active-col':''}">${b%10}</div>
+      </div>
+      ${step>=1?`<div class="carry-result carry-row">
+        <div style="width:16px"></div>
+        <div class="carry-digit" style="${showTens?'':'visibility:hidden'}background:rgba(34,197,94,0.2);border-color:#22c55e">${tensResult}</div>
+        <div style="width:8px"></div>
+        <div class="carry-digit" style="${showOnesRes?'':'visibility:hidden'}background:rgba(34,197,94,0.2);border-color:#22c55e">${onesResult}</div>
+      </div>`:''}
+    </div>
+  </div>`;
+  const msgs = [
+    `Adding ${a} + ${b}. Let's start with the Ones column!`,
+    `Ones: ${a%10} + ${b%10} = ${onesSum}. ${carry?'That's 10 or more — we carry a ten!':''}`,
+    `The carry "1" flies to the Tens column!`,
+    `Tens: ${Math.floor(a/10)} + ${Math.floor(b/10)} + 1 carry = ${tensResult}`,
+    `Answer: ${tensResult} tens and ${onesResult} ones = ${ans}! 🎉`
+  ];
+  return `<div>
+    <p class="sim-title">↗️ Watch the Carry Move!</p>
+    <p class="sim-desc">See how 1 ten gets carried to the Tens column when ones overflow.</p>
+    <div class="hint-box" style="font-size:13px;color:var(--amber)">${msgs[step]||''}</div>
+    ${vis}
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:20px">
+      ${step<4?`<button class="btn-primary" onclick="nextCarryStep()">Next Step →</button>`:''}
+      ${step===4?`<button class="btn-primary" onclick="nextCarryPair()">Try Another →</button>`:''}
+      <button class="btn-secondary" onclick="resetCarry()">↺ Reset</button>
+    </div>
+  </div>`;
+}
+
+function renderStationD() {
+  const prob = state.sdProbs[state.sdProbIdx % state.sdProbs.length];
+  const {a,b,shown,correct} = prob;
+  return `<div>
+    <p class="sim-title">✅ Check My Work</p>
+    <p class="sim-desc">Is this addition correct? Tap ✅ Correct or ❌ Wrong.</p>
+    <div class="check-problem">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:8px">Problem ${(state.sdProbIdx%6)+1} of 6</p>
+      <div class="check-eq">${a} + ${b} = ${shown}</div>
+      <div class="check-verdict">Is this correct?</div>
+    </div>
+    <div class="check-choice-btns">
+      <button class="check-choice-btn correct-btn" onclick="answerCheck(true)">✅ Correct</button>
+      <button class="check-choice-btn wrong-btn" onclick="answerCheck(false)">❌ Wrong</button>
+    </div>
+    ${state.sdResult!==null?`
+      <div style="margin-top:16px;padding:14px;border-radius:12px;background:${state.sdResult?'rgba(34,197,94,0.15)':'rgba(239,68,68,0.15)'};text-align:center">
+        <p style="font-family:'Nunito',sans-serif;font-weight:800;color:${state.sdResult?'#4ade80':'#f87171'};margin-bottom:4px">${state.sdResult?'🎉 Right!':'❌ Not quite!'}</p>
+        <p style="font-size:13px;color:var(--muted)">${correct?`${a} + ${b} = ${a+b} ✓`:`Actual answer is ${a+b}, not ${shown}.`}</p>
+      </div>
+      <div style="text-align:center;margin-top:12px"><button class="btn-secondary" onclick="nextCheck()">Next Problem →</button></div>
+    `:''}
+  </div>`;
+}
+
+// --- PLAY ---
+function renderPlay() {
+  if(state.worldPhase==='select') return renderWorldSelect();
+  if(state.worldPhase==='playing') return renderPlaying();
+  if(state.worldPhase==='worldcomplete') return renderWorldComplete();
+  if(state.worldPhase==='gameover') return renderGameOver();
+  return '';
+}
+
+function renderWorldSelect() {
+  const worlds = [
+    {id:1,name:'Ones Street',icon:'🏠',range:'2-digit + 1-digit with regrouping'},
+    {id:2,name:'Tens Tower',icon:'🏙️',range:'2-digit + 2-digit with regrouping'},
+    {id:3,name:'Carry Castle',icon:'🏰',range:'Missing addends & word problems'},
+  ];
+  return `<div class="phase-wrap" style="max-width:640px;margin:0 auto;padding-top:12px">
+    <div style="text-align:center;margin-bottom:24px">
+      <p style="font-family:'Nunito',sans-serif;font-weight:900;font-size:1.5rem">🎮 Play — Choose Your World!</p>
+      <p style="color:var(--muted);font-size:13px">Beat each world to unlock the next one. Earn stars and XP!</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      ${worlds.map(w=>{
+        const wp = state.worldProgress[w.id];
+        const locked = !wp.unlocked;
+        return `<div class="world-card${locked?' locked':''}">
+          ${locked?`<div class="lock-badge">🔒</div>`:''}
+          <span class="world-icon">${w.icon}</span>
+          <p class="world-name">${w.name}</p>
+          <p class="world-range">${w.range}</p>
+          ${wp.bestScore!==null?`<p style="font-size:12px;color:var(--amber);margin-bottom:10px">Best: ${wp.bestScore}/8 ⭐</p>`:''}
+          ${!locked?`<button class="btn-green" onclick="startWorld(${w.id})">▶ PLAY</button>`:''}
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function renderPlaying() {
+  const q = state.questions[state.qIdx];
+  if(!q) return '';
+  const progress = state.qIdx/state.questions.length*100;
+  let qHtml = '';
+  if(q.type==='mcq'||q.type==='fill') {
+    if(q.type==='mcq') {
+      qHtml = `<div class="mcq-grid">
+        ${q.options.map((o,i)=>{
+          let cls='';
+          if(state.feedback){cls=o===q.answer?' correct':o===state.lastPick?' wrong':'';}
+          return `<button class="mcq-btn${cls}" onclick="pickAnswer(${o})">${o}</button>`;
+        }).join('')}
+      </div>`;
+    } else {
+      qHtml = `<div class="fill-display">${state.fillInput||'___'}</div>
+        <div class="numpad">
+          ${[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map((n,i)=>`
+            <button class="numpad-btn${n==='⌫'?' clear':''}" onclick="numpadPress('${n}')">${n}</button>
+          `).join('')}
+        </div>`;
+    }
+  } else if(q.type==='tf') {
+    qHtml = `<div class="tf-btns">
+      <button class="tf-btn yes" onclick="pickTF(true)">✅ Correct</button>
+      <button class="tf-btn no" onclick="pickTF(false)">❌ Wrong</button>
+    </div>`;
+  }
+  const wNames = {1:'🏠 Ones Street',2:'🏙️ Tens Tower',3:'🏰 Carry Castle'};
+  return `<div class="phase-wrap" style="max-width:720px;margin:0 auto;padding-top:8px">
+    <div style="text-align:center;margin-bottom:12px">
+      <span style="background:rgba(249,115,22,0.2);border:1px solid rgba(249,115,22,0.4);border-radius:24px;padding:6px 16px;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;color:var(--orange)">
+        ${wNames[state.activeWorld]||''}
+      </span>
+    </div>
+    <div class="hud">
+      <div class="hud-stars">⭐ ${state.stars}</div>
+      <div class="hud-hearts">${Array.from({length:3},(_,i)=>i<state.hearts?'❤️':'🖤').join('')}</div>
+      <div class="hud-streak">🔥 ${state.mult}x</div>
+    </div>
+    <div class="q-progress">
+      <div class="q-progress-label"><span>Question ${state.qIdx+1}/${state.questions.length}</span><span>${Math.round(progress)}%</span></div>
+      <div class="q-bar-track"><div class="q-bar-fill" style="width:${progress}%"></div></div>
+    </div>
+    <div class="q-card">
+      <p class="q-text">${q.question.replace(/\n/g,'<br>')}</p>
+      ${qHtml}
+    </div>
+    ${state.feedback?renderFeedback():''}
+    ${state.showXp?`<div class="xp-toast">+${state.lastXp} ⭐</div>`:''}
+  </div>`;
+}
+
+function renderFeedback() {
+  const fb = state.feedback;
+  return `<div class="feedback-overlay" onclick="dismissFeedback()">
+    <div class="feedback-card ${fb.correct?'correct':'wrong'}">
+      <div class="feedback-emoji">${fb.correct?'🎉':'😟'}</div>
+      <p class="feedback-title">${fb.correct?'Correct! 🎉':'Not quite!'}</p>
+      <p class="feedback-exp">${fb.exp||''}</p>
+      <button class="btn-primary" style="width:100%" onclick="dismissFeedback()">Next →</button>
+    </div>
+  </div>`;
+}
+
+function renderWorldComplete() {
+  const score = state.correctCount;
+  return `<div class="phase-wrap" style="max-width:600px;margin:0 auto">
+    <div class="world-complete">
+      <div class="wc-stars">${score>=6?'⭐⭐⭐':score>=4?'⭐⭐':'⭐'}</div>
+      <p class="wc-title">World Complete! 🎉</p>
+      <p class="wc-score">You got ${score} out of ${state.questions.length} correct and earned ${state.stars} stars!</p>
+      <div class="reflect-stats" style="max-width:400px;margin:0 auto 24px">
+        <div class="stat-card"><div class="stat-num">${score}/${state.questions.length}</div><div class="stat-label">Correct Answers</div></div>
+        <div class="stat-card"><div class="stat-num">${state.stars}</div><div class="stat-label">Stars Earned</div></div>
+      </div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-secondary" onclick="state.worldPhase='select';render()">← World Select</button>
+        ${state.worldProgress[state.activeWorld+1]?`<button class="btn-primary" onclick="startWorld(${state.activeWorld+1})">Next World →</button>`:`<button class="btn-primary" onclick="advanceTo('reflect')">Finish! 🦉</button>`}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderGameOver() {
+  return `<div class="phase-wrap" style="max-width:500px;margin:0 auto">
+    <div class="gameover">
+      <div style="font-size:64px;margin-bottom:16px">😟</div>
+      <p style="font-family:'Nunito',sans-serif;font-weight:900;font-size:1.8rem;color:var(--amber);margin-bottom:8px">No more hearts!</p>
+      <p style="color:var(--muted);margin-bottom:24px">You got ${state.correctCount} out of ${state.qIdx} correct. Keep practising!</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-primary" onclick="retryWorld()">🔄 Try Again</button>
+        <button class="btn-secondary" onclick="state.worldPhase='select';render()">World Select</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// --- REFLECT ---
+function renderReflect() {
+  const worlds = Object.values(state.worldProgress).filter(w=>w.cleared).length;
+  return `<div class="phase-wrap" style="max-width:680px;margin:0 auto;padding-top:12px">
+    <div class="mascot-wrap" style="justify-content:center;margin-bottom:20px">
+      <div class="mascot-circle">🦉</div>
+      <div class="mascot-bubble">Amazing work today! 🌟</div>
+    </div>
+    <div class="reflect-stats">
+      <div class="stat-card"><div class="stat-num">${state.totalStars}</div><div class="stat-label">Total Stars</div></div>
+      <div class="stat-card"><div class="stat-num">${state.questionsAnswered}</div><div class="stat-label">Questions Answered</div></div>
+      <div class="stat-card"><div class="stat-num">${worlds}</div><div class="stat-label">Worlds Cleared</div></div>
+      <div class="stat-card"><div class="stat-num">${state.questionsAnswered>0?Math.round(state.correctCount/state.questionsAnswered*100):0}%</div><div class="stat-label">Accuracy</div></div>
+    </div>
+    <div class="badge-card">
+      <span class="badge-icon">🦉</span>
+      <p class="badge-title">I mastered Addition with Regrouping!</p>
+    </div>
+    <p style="font-family:'Nunito',sans-serif;font-weight:800;color:var(--amber);margin-bottom:12px">I learned that…</p>
+    <div class="learned-cards">
+      <div class="learned-card"><div class="learned-num">1</div><span>When the ones add up to 10 or more, I regroup them into a ten.</span></div>
+      <div class="learned-card"><div class="learned-num">2</div><span>I write the ones digit in the Ones column and carry the 1 to the Tens column.</span></div>
+      <div class="learned-card"><div class="learned-num">3</div><span>Addition with regrouping helps me add bigger numbers quickly and accurately!</span></div>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-secondary" onclick="retryAll()">🔄 Play Again</button>
+      <button class="btn-primary" onclick="goHome()">🏠 Back to Grade 2 Maths</button>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// EVENT HANDLERS
+// ============================================================
+function advanceTo(phase) {
+  if(!state.completedPhases.includes(state.phase) && state.phase!=='intro') {
+    state.completedPhases.push(state.phase);
+  }
+  state.phase = phase;
+  render();
+  window.scrollTo(0,0);
+}
+function goHome() { state.phase='intro'; render(); window.scrollTo(0,0); }
+
+// Story
+function storyNext() {
+  if(state.storySlide<SLIDES.length-1) { state.storySlide++; render(); }
+  else advanceTo('simulate');
+}
+function storyBack() { if(state.storySlide>0){state.storySlide--;render();} }
+
+// Simulate
+function setStation(s) { state.simulateStation=s; render(); }
+function addBlock() {
+  if(state.saOnes<10) {
+    state.saOnes++;
+    if(state.saOnes===10){
+      setTimeout(()=>{state.saTens++;state.saOnes=0;render();},600);
+    }
+    render();
+  }
+}
+function resetStationA(){state.saOnes=0;state.saTens=0;render();}
+function selectCompare(sym){state.sbSelected=sym;state.sbResult=null;render();}
+function checkCompare(){
+  if(!state.sbSelected) return;
+  const pair=state.sbPairs[state.sbPairIdx%state.sbPairs.length];
+  const correct=pair.a>pair.b?'>':pair.a<pair.b?'<':'=';
+  state.sbResult=state.sbSelected===correct;render();
+}
+function nextCompare(){state.sbPairIdx++;state.sbSelected=null;state.sbResult=null;render();}
+function nextCarryStep(){if(state.scStep<4){if(state.scStep===1)state.scFlying=true;else state.scFlying=false;state.scStep++;render();}}
+function resetCarry(){state.scStep=0;state.scFlying=false;render();}
+function nextCarryPair(){state.scPairIdx++;state.scStep=0;state.scFlying=false;render();}
+function answerCheck(ans){
+  const prob=state.sdProbs[state.sdProbIdx%state.sdProbs.length];
+  state.sdResult=ans===prob.correct;render();
+}
+function nextCheck(){state.sdProbIdx++;state.sdResult=null;render();}
+
+// Play
+function startWorld(wid) {
+  if(!state.worldProgress[wid].unlocked) return;
+  state.activeWorld=wid;
+  state.questions=buildSession(wid);
+  state.qIdx=0;state.hearts=3;state.stars=0;state.streak=0;state.mult=1;
+  state.fillInput='';state.feedback=null;state.worldPhase='playing';
+  state.correctCount=0;state.lastPick=null;
+  render();
+}
+function retryWorld(){startWorld(state.activeWorld);}
+function pickAnswer(opt) {
+  if(state.feedback) return;
+  const q=state.questions[state.qIdx];
+  state.lastPick=opt;
+  const correct=opt===q.answer;
+  processFeedback(correct,q);
+}
+function pickTF(ans) {
+  if(state.feedback) return;
+  const q=state.questions[state.qIdx];
+  const correct=ans===q.answer;
+  processFeedback(correct,q);
+}
+function numpadPress(n) {
+  if(n==='⌫'){state.fillInput=state.fillInput.slice(0,-1);}
+  else if(n==='✓'){
+    if(!state.fillInput) return;
+    const q=state.questions[state.qIdx];
+    const correct=parseInt(state.fillInput)===q.answer;
+    state.lastPick=parseInt(state.fillInput);
+    processFeedback(correct,q);
+  } else { state.fillInput=(state.fillInput+n).slice(0,3); }
+  render();
+}
+function processFeedback(correct,q) {
+  if(correct){
+    state.streak++;
+    state.mult=state.streak>=5?3:state.streak>=3?2:1;
+    const xp=10*state.mult;
+    state.stars+=xp;state.totalStars+=xp;state.lastXp=xp;
+    state.showXp=true;state.correctCount++;state.questionsAnswered++;
+  } else {
+    state.hearts--;state.streak=0;state.mult=1;state.questionsAnswered++;
+    if(state.hearts<=0){
+      state.worldPhase='gameover';render();return;
+    }
+  }
+  state.feedback={correct,exp:q.explanation};
+  render();
+  if(correct) setTimeout(dismissFeedback,2500);
+}
+function dismissFeedback(){
+  if(!state.feedback) return;
+  state.feedback=null;state.fillInput='';state.lastPick=null;
+  state.qIdx++;
+  if(state.qIdx>=state.questions.length){
+    const score=state.correctCount;
+    state.worldProgress[state.activeWorld].cleared=true;
+    state.worldProgress[state.activeWorld].bestScore=Math.max(score,state.worldProgress[state.activeWorld].bestScore||0);
+    if(state.activeWorld<3&&score>=4) state.worldProgress[state.activeWorld+1].unlocked=true;
+    state.worldPhase='worldcomplete';
+  }
+  render();
+}
+function retryAll(){
+  state.worldProgress={1:{unlocked:true,cleared:false,bestScore:null},2:{unlocked:false,cleared:false,bestScore:null},3:{unlocked:false,cleared:false,bestScore:null}};
+  state.totalStars=0;state.questionsAnswered=0;state.correctCount=0;
+  state.worldPhase='select';state.phase='play';render();
+}
+
+// ============================================================
+// PARTICLES
+// ============================================================
+function createParticles(){
+  const container=document.getElementById('particles');
+  if(!container) return;
+  container.innerHTML='';
+  for(let i=0;i<28;i++){
+    const el=document.createElement('div');
+    el.className='particle';
+    const size=2+Math.random()*5;
+    const op=0.15+Math.random()*0.3;
+    el.style.cssText=`
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;
+      --op:${op};
+      animation-duration:${10+Math.random()*14}s;
+      animation-delay:${Math.random()*10}s;
+    `;
+    container.appendChild(el);
+  }
+}
+
+// ============================================================
+// BOOT
+// ============================================================
+createParticles();
+render();
+</script>
+</body>
+</html>
