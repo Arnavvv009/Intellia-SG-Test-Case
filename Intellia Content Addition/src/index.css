@@ -187,6 +187,166 @@ body {
   background: rgba(255, 255, 255, 0.1);
 }
 
+/* ---- TOP HEADER BAR ---- */
+.top-header-bar {
+  position: sticky;
+  top: 12px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% - 32px);
+  max-width: 1000px;
+  margin: 0 auto 24px auto;
+  padding: 10px 20px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.top-nav-center {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ---- TOP STEPPER ---- */
+.top-stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stepper-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.step-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1.15rem;
+  transition: all 0.25s ease;
+  outline: none;
+  padding: 0;
+}
+
+.step-circle:hover {
+  transform: scale(1.08);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.step-circle.active {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border-color: #a855f7;
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.6);
+  transform: scale(1.08);
+}
+
+.step-circle.done {
+  background: rgba(34, 197, 94, 0.25);
+  border-color: #22c55e;
+  color: #4ade80;
+}
+
+.step-label {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.55);
+  transition: color 0.2s ease;
+}
+
+.step-label.active {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.step-label.done {
+  color: #86efac;
+}
+
+.step-connector {
+  width: 20px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+  transition: background 0.3s ease;
+}
+
+.step-connector.done {
+  background: linear-gradient(90deg, #22c55e, #3b82f6);
+}
+
+/* ---- AUDIO BUTTON ---- */
+.audio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.audio-btn:hover {
+  transform: scale(1.08);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.audio-btn__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 16px;
+}
+
+.audio-btn__bars span {
+  width: 3px;
+  background: #22c55e;
+  border-radius: 2px;
+  animation: soundWave 0.8s ease-in-out infinite alternate;
+}
+
+.audio-btn__bars span:nth-child(1) { height: 60%; animation-delay: 0.1s; }
+.audio-btn__bars span:nth-child(2) { height: 100%; animation-delay: 0.3s; }
+.audio-btn__bars span:nth-child(3) { height: 40%; animation-delay: 0.2s; }
+.audio-btn__bars span:nth-child(4) { height: 80%; animation-delay: 0.4s; }
+
+@keyframes soundWave {
+  0% { transform: scaleY(0.4); }
+  100% { transform: scaleY(1); }
+}
+
+@media (max-width: 768px) {
+  .step-label {
+    display: none;
+  }
+  .top-header-bar {
+    padding: 8px 12px;
+  }
+  .step-connector {
+    width: 12px;
+  }
+}
+
 /* ---- CARDS ---- */
 .card {
   background: var(--card);
