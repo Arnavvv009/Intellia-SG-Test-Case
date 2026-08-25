@@ -1,18 +1,27 @@
-import { useEffect, useCallback } from 'react';
-import { narrate, stopNarration } from '../utils/audio';
+/**
+ * useAudio — lightweight hook for one-shot speak() calls.
+ *
+ * Usage:
+ *   const { speak: playSound, isPlaying } = useAudio();
+ *   playSound('Correct!');
+ */
+
+import { useState, useCallback } from 'react';
+import { speak as engineSpeak, stopNarration } from '../utils/audio.js';
 
 export function useAudio() {
-  const speak = useCallback((segments) => {
-    narrate(segments, true);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const speak = useCallback(async (text) => {
+    setIsPlaying(true);
+    await engineSpeak(text);
+    setIsPlaying(false);
   }, []);
 
   const stop = useCallback(() => {
     stopNarration();
+    setIsPlaying(false);
   }, []);
 
-  useEffect(() => {
-    return () => stop();
-  }, [stop]);
-
-  return { speak, stop };
+  return { speak, stop, isPlaying };
 }

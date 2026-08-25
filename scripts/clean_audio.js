@@ -1,23 +1,57 @@
+/**
+ * clean_audio.js — Remove orphaned .mp3 files from public/assets/audio/
+ *
+ * Usage:
+ *   node scripts/clean_audio.js
+ *
+ * Reads audioMap.js to determine which files are still referenced,
+ * then deletes any .mp3 in public/assets/audio/ that is no longer in the map.
+ */
+
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
 
-import { audioMap } from '../src/utils/audioMap.js';
+async function main() {
+  const audioDir = path.join(ROOT, 'public', 'assets', 'audio');
+  const mapPath  = path.join(ROOT, 'src', 'utils', 'audioMap.js');
 
-const audioDir = path.join(__dirname, '../public/assets/audio');
-const files = fs.readdirSync(audioDir);
-
-const validFiles = new Set(Object.values(audioMap).map(p => path.basename(p)));
-
-let deleted = 0;
-for (const file of files) {
-  if (file.endsWith('.mp3') && !validFiles.has(file)) {
-    fs.unlinkSync(path.join(audioDir, file));
-    console.log(`Deleted unused audio: ${file}`);
-    deleted++;
+  if (!fs.existsSync(mapPath)) {
+    console.error('❌  audioMap.js not found. Run generate_audio.js first.');
+    process.exit(1);
   }
+
+  // Dynamically import the map (ES module)
+  const { audioMap } = await import(pathToFileURL(mapPath).href);
+
+  // Build a set of referenced filenames
+  const referenced = new Set(
+    Object.values(audioMap).map((p) => path.basename(p))
+  );
+
+  if (!fs.existsSync(audioDir)) {
+    console.log('ℹ️  Audio directory does not exist — nothing to clean.');
+    return;
+  }
+
+  const files = fs.readdirSync(audioDir).filter((f) => f.endsWith('.mp3'));
+  let removed = 0;
+
+  for (const file of files) {
+    if (!referenced.has(file)) {
+      fs.unlinkSync(path.join(audioDir, file));
+      console.log(`  🗑  Removed orphan: ${file}`);
+      removed++;
+    }
+  }
+
+  console.log(`\n✅  Cleanup complete. Removed ${removed} orphaned file(s).`);
 }
 
-console.log(`Cleanup complete. Deleted ${deleted} unused audio files.`);
+main().catch((err) => {
+  console.error('Fatal:', err);
+  process.exit(1);
+});

@@ -1,116 +1,106 @@
-import React, { useState, useEffect } from 'react';
-import { storyContent } from '../../data/storyContent';
-import { narrate, stopNarration, preloadNarration } from '../../utils/audio';
+/**
+ * Story Phase Component
+ */
 
-export const StoryPhase = ({ onComplete }) => {
-  const [currentPanel, setCurrentPanel] = useState(0);
+import { useState, useEffect } from 'react';
+import { MascotBubble } from '../layout/MascotBubble';
+import { AudioButton } from '../shared/AudioButton';
+import { STORY_SLIDES } from '../../data/storySlides';
+import { useNarration } from '../../hooks/useNarration';
+import {
+  storySlide1Narration,
+  storySlide2Narration,
+  storySlide3Narration,
+  storySlide4Narration,
+} from '../../utils/narration';
 
-  const panel = storyContent.panels[currentPanel];
-  const progressPercent = ((currentPanel + 1) / storyContent.panels.length) * 100;
+export function StoryPhase({ onContinue, onAudioRegister }) {
+  const [currentSlide, setCurrentSlide] = useState(0);
 
-  // Map visual identifiers to image paths
-  const getImagePath = (visual) => {
-    const imageMap = {
-      characters_stickers: '/assets/images/ChatGPT Image.png',
-      place_value_chart_compare: '/assets/images/ChatGPT Image May 28, 2026, 12_14_16 PM.png',
-      alligator_greater: '/assets/images/ChatGPT Image May 28, 2026, 12_16_15 PM.png',
-      alligator_less: '/assets/images/ChatGPT Image May 28, 2026, 12_17_05 PM.png',
-      equals_sign: '/assets/images/ChatGPT Image May 28, 2026, 12_46_59 PM.png'
-    };
-    return imageMap[visual] || '/assets/images/mascot.png';
-  };
+  const narrationFns = [
+    storySlide1Narration,
+    storySlide2Narration,
+    storySlide3Narration,
+    storySlide4Narration,
+  ];
 
-  // Narrate when panel changes
+  // Re-runs narration whenever the slide changes
+  const { replay, isPlaying } = useNarration(narrationFns[currentSlide], [currentSlide]);
+
   useEffect(() => {
-    stopNarration();
-    if (panel.narration && panel.narration.length > 0) {
-      preloadNarration(panel.narration);
-      narrate(panel.narration, true);
+    if (onAudioRegister) {
+      onAudioRegister(replay, isPlaying);
     }
-    return () => stopNarration();
-  }, [currentPanel]);
+  }, [replay, isPlaying, onAudioRegister]);
 
-  const handleNext = () => {
-    if (currentPanel < storyContent.panels.length - 1) {
-      setCurrentPanel(prev => prev + 1);
-    } else {
-      onComplete();
-    }
-  };
-
-  const handleBack = () => {
-    if (currentPanel > 0) {
-      setCurrentPanel(prev => prev - 1);
-    }
-  };
+  const slide = STORY_SLIDES[currentSlide];
+  const progress = ((currentSlide + 1) / STORY_SLIDES.length) * 100;
 
   return (
-    <div className="phase-container story-phase">
-      {/* Progress bar */}
-      <div className="card-progress-bar">
-        <div className="card-progress-fill" style={{ width: `${progressPercent}%` }} />
-      </div>
-      <div style={{ alignSelf: 'flex-end', opacity: 0.6, fontSize: '14px', marginBottom: '15px' }}>
-        {currentPanel + 1} / {storyContent.panels.length}
-      </div>
-
-      {/* Story Card */}
-      <div className="story-card">
-        <div className="story-image-container">
-          <img src={getImagePath(panel.visual)} alt="Story illustration" />
+    <div className="phase-wrap">
+      <div className="app">
+        <div className="progress-bar-wrap">
+          <div className="progress-bar-fill" style={{ width: `${progress}%` }} />
         </div>
 
-        <div className="story-content-box">
-          <h2 className="story-title">{panel.title}</h2>
-          <p className="story-text">{panel.text}</p>
+        <MascotBubble message={slide.tip} />
 
-          <div className="highlight-quote">
-            ✨ "{panel.title}" ✨
-          </div>
-
-          {/* Mascot */}
-          <div className="mascot-area">
-            <div className="mascot-circle">
-              <img src="/assets/images/mascot.png" alt="Mascot" />
-            </div>
-            <div className="speech-bubble">
-              Let's compare! 📊
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Navigation */}
-      <div style={{ display: 'flex', gap: '20px', marginTop: '30px', width: '100%', justifyContent: 'space-between', alignItems: 'center' }}>
-        <button
-          className="nav-btn back"
-          onClick={handleBack}
-          disabled={currentPanel === 0}
-          style={{ opacity: currentPanel === 0 ? 0.3 : 1 }}
-        >
-          ← Back
-        </button>
-
-        {/* Dots */}
-        <div style={{ display: 'flex', gap: '8px' }}>
-          {storyContent.panels.map((_, i) => (
-            <div
-              key={i}
-              style={{
-                width: '10px',
-                height: '10px',
-                borderRadius: '50%',
-                background: i === currentPanel ? '#FFC107' : 'rgba(255,255,255,0.2)',
-                transition: 'background 0.3s'
+        <div className="card card-elevated">
+          <div className="story-img-wrap">
+            <img
+              src={slide.image}
+              alt={slide.title}
+              className="story-slide-img"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+                e.currentTarget.nextSibling.style.display = 'flex';
               }}
             />
-          ))}
-        </div>
+            {/* Fallback shown only if image fails to load */}
+            <div className="story-img-fallback" style={{ display: 'none' }}>
+              {['📚','🔢','➡️','🎉'][currentSlide]}
+            </div>
+          </div>
+          <h2 className="story-title">{slide.title}</h2>
+          <p className="story-text">{slide.text}</p>
+          <div className="story-highlight">{slide.highlight}</div>
 
-        <button className="nav-btn" onClick={handleNext}>
-          {currentPanel === storyContent.panels.length - 1 ? "Next →" : "Next →"}
-        </button>
+          <div className="story-nav">
+            <button
+              className="btn-secondary"
+              onClick={() => setCurrentSlide(Math.max(0, currentSlide - 1))}
+              disabled={currentSlide === 0}
+              style={{ opacity: currentSlide === 0 ? 0.5 : 1 }}
+            >
+              ← Back
+            </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div className="dot-nav">
+                {STORY_SLIDES.map((_, idx) => (
+                  <div
+                    key={idx}
+                    className={`dot ${idx === currentSlide ? 'active' : ''}`}
+                    onClick={() => setCurrentSlide(idx)}
+                  />
+                ))}
+              </div>
+              <AudioButton onReplay={replay} isPlaying={isPlaying} />
+            </div>
+            {currentSlide === STORY_SLIDES.length - 1 ? (
+              <button className="btn-primary" onClick={onContinue}>
+                Next! →
+              </button>
+            ) : (
+              <button
+                className="btn-secondary"
+                onClick={() => setCurrentSlide(Math.min(STORY_SLIDES.length - 1, currentSlide + 1))}
+              >
+                Next →
+              </button>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );
-};
+}
