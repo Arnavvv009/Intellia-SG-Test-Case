@@ -1,0 +1,5 @@
+{
+  "buildCommand": "cd \"Intellia Content Addition\" && npm install && npm run build",
+  "outputDirectory": "Intellia Content Addition/dist",
+  "framework": "vite"
+}
