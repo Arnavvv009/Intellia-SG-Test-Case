@@ -102,7 +102,7 @@ export function IntroScreen({ onBegin }) {
           </h1>
 
           <p className={`intro-subtitle ${showSubtitle ? 'visible' : ''}`}>
-            Grade 2 Math • Singapore MOE Curriculum
+            Grade 2 Math • MOE Curriculum
           </p>
 
           {/* Animated equation */}
