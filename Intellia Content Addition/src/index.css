@@ -189,104 +189,175 @@ body {
 
 /* ---- TOP HEADER BAR ---- */
 .top-header-bar {
-  position: sticky;
-  top: 12px;
+  position: relative;
   z-index: 100;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  width: calc(100% - 32px);
-  max-width: 1000px;
-  margin: 0 auto 24px auto;
-  padding: 10px 20px;
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 24px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-}
-
-.top-nav-center {
-  display: flex;
-  align-items: center;
+  justify-content: center;
   gap: 16px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 16px auto 24px auto;
+  padding: 0 16px;
 }
 
-/* ---- TOP STEPPER ---- */
-.top-stepper {
+/* Home Button Pill */
+.home-btn {
+  background: rgba(22, 12, 50, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 8px 20px;
+  border-radius: 9999px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+}
+
+.home-btn:hover {
+  background: rgba(35, 20, 75, 0.95);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Main Stepper Pill Container */
+.top-stepper-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(22, 12, 50, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 9999px;
+  padding: 6px 16px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.top-stepper-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
 }
 
-.stepper-item {
+.stepper-item-group {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
 }
 
-.step-circle {
+.stepper-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.stepper-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Badges */
+.stepper-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
-  font-size: 1.15rem;
-  transition: all 0.25s ease;
-  outline: none;
-  padding: 0;
-}
-
-.step-circle:hover {
-  transform: scale(1.08);
-  border-color: rgba(255, 255, 255, 0.5);
-}
-
-.step-circle.active {
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
-  border-color: #a855f7;
-  box-shadow: 0 0 14px rgba(168, 85, 247, 0.6);
-  transform: scale(1.08);
-}
-
-.step-circle.done {
-  background: rgba(34, 197, 94, 0.25);
-  border-color: #22c55e;
-  color: #4ade80;
-}
-
-.step-label {
-  font-family: 'Nunito', sans-serif;
-  font-weight: 700;
-  font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.55);
-  transition: color 0.2s ease;
-}
-
-.step-label.active {
-  color: #ffffff;
+  font-size: 0.75rem;
   font-weight: 800;
+  line-height: 1;
 }
 
-.step-label.done {
-  color: #86efac;
+.stepper-badge.done {
+  background: #22c55e;
+  color: #ffffff;
 }
 
-.step-connector {
-  width: 20px;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 2px;
-  transition: background 0.3s ease;
+.stepper-badge.active {
+  background: #f59e0b;
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
 }
 
-.step-connector.done {
-  background: linear-gradient(90deg, #22c55e, #3b82f6);
+.stepper-badge.pending {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Labels */
+.stepper-label.done {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.stepper-label.active {
+  color: #fbbf24;
+  font-weight: 800;
+  text-shadow: 0 0 8px rgba(251, 191, 36, 0.4);
+}
+
+.stepper-label.pending {
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 600;
+}
+
+.stepper-dash {
+  color: rgba(255, 255, 255, 0.35);
+  font-weight: 300;
+  font-size: 0.85rem;
+}
+
+/* Audio Mute Button inside Pill */
+.top-stepper-pill .audio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #fbbf24;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+}
+
+.top-stepper-pill .audio-btn:hover {
+  transform: scale(1.1);
+  background: rgba(251, 191, 36, 0.2);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.6);
+}
+
+.top-stepper-pill .audio-btn--muted {
+  border-color: #f87171;
+  color: #f87171;
+  box-shadow: 0 0 10px rgba(248, 113, 113, 0.3);
 }
 
 /* ---- AUDIO BUTTON ---- */

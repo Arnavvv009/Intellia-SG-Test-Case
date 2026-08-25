@@ -80,7 +80,6 @@ export function ReflectPhase({ stats = {}, onComplete, onAudioRegister }) {
           </div>
 
           <div style={{ textAlign: 'center', display: 'flex', gap: '12px', justifyContent: 'center', alignItems: 'center' }}>
-            <AudioButton onReplay={replay} isPlaying={isPlaying} />
             <button className="btn-primary" onClick={onComplete}>
               Back to Grade 2 Math 🏠
             </button>

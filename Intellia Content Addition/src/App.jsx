@@ -124,19 +124,17 @@ function App() {
       {appState.currentPhase !== 'intro' && (
         <header className="top-header-bar">
           <HomeButton onHome={() => goToPhase('home')} />
-          <div className="top-nav-center">
-            <TopStepper
-              currentPhase={appState.currentPhase}
-              completedPhases={appState.completedPhases}
-              onSelectPhase={(phase) => goToPhase(phase)}
-            />
-            <AudioButton
-              onReplay={audioState.onReplay}
-              isPlaying={audioState.isPlaying}
-              isMuted={isAudioMuted}
-              onToggleMute={handleAudioToggle}
-            />
-          </div>
+          <TopStepper
+            currentPhase={appState.currentPhase}
+            completedPhases={appState.completedPhases}
+            onSelectPhase={(phase) => goToPhase(phase)}
+            audioProps={{
+              onReplay: audioState.onReplay,
+              isPlaying: audioState.isPlaying,
+              isMuted: isAudioMuted,
+              onToggleMute: handleAudioToggle,
+            }}
+          />
         </header>
       )}
 

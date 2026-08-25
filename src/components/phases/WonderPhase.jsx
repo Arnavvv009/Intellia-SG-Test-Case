@@ -149,7 +149,6 @@ export function WonderPhase({ onContinue, onAudioRegister }) {
 
         {/* CTA */}
         <div className="wonder-cta">
-          <AudioButton onReplay={replay} isPlaying={isPlaying} />
           <button className="btn-primary wonder-begin-btn" onClick={onContinue}>
             Let's Find Out! ✨
           </button>

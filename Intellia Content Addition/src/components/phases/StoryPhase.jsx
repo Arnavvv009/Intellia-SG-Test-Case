@@ -75,7 +75,7 @@ export function StoryPhase({ onContinue, onAudioRegister }) {
               ← Back
             </button>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <div className="dot-nav">
+              <div className="dots">
                 {STORY_SLIDES.map((_, idx) => (
                   <div
                     key={idx}
@@ -84,7 +84,6 @@ export function StoryPhase({ onContinue, onAudioRegister }) {
                   />
                 ))}
               </div>
-              <AudioButton onReplay={replay} isPlaying={isPlaying} />
             </div>
             {currentSlide === STORY_SLIDES.length - 1 ? (
               <button className="btn-primary" onClick={onContinue}>
