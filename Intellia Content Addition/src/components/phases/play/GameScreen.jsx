@@ -9,8 +9,6 @@ import { FeedbackModal } from './FeedbackModal';
 import { GameOverScreen } from './GameOverScreen';
 import { WorldCompleteScreen } from './WorldCompleteScreen';
 import { GameHUD } from './GameHUD';
-import { HomeButton } from "../../layout/HomeButton";
-
 export function GameScreen({ worldId, onComplete, onBack }) {
   const { gameState, initialize, submitAnswer, nextQuestion } = useGameState(worldId);
 
@@ -23,9 +21,12 @@ export function GameScreen({ worldId, onComplete, onBack }) {
   }
 
   return (
-    <>
-      <HomeButton onHome={onBack} />
-      <div className="app" style={{ paddingTop: '60px' }}>
+    <div className="app" style={{ paddingTop: '10px' }}>
+      <div style={{ marginBottom: '12px' }}>
+        <button className="btn-secondary" onClick={onBack} style={{ padding: '6px 14px', fontSize: '0.9rem' }}>
+          ← Back to Worlds
+        </button>
+      </div>
         <GameHUD
           stars={gameState.stars}
           hearts={gameState.hearts}
@@ -69,6 +70,5 @@ export function GameScreen({ worldId, onComplete, onBack }) {
           />
         )}
       </div>
-    </>
   );
 }

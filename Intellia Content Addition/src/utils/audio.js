@@ -1,76 +1,130 @@
 /**
- * audio.js — Core Audio Engine
+ * audio.js — Core Audio Engine with Mute/Unmute State & Web Speech Fallback
  *
- * Plays ONLY pre-generated .mp3 files from audioMap.
- * No Web Speech fallback. No live ElevenLabs API calls.
- * If a segment is not in audioMap → silent skip, playback continues.
- *
- * To add audio: run `node scripts/generate_audio.js`
+ * Plays pre-generated .mp3 files from audioMap.
+ * Falls back gracefully to Web Speech API if audio is missing or blocked.
  */
 
 import { audioMap } from './audioMap.js';
 
-// ─── Playback control ─────────────────────────────────────────────────────────
+// ─── Playback & Mute state ───────────────────────────────────────────────────
 let _currentAudio = null;
 let _stopRequested = false;
+let _isMuted = false;
+const _muteListeners = new Set();
+
+export function isMuted() {
+  return _isMuted;
+}
+
+export function setMuted(muted) {
+  _isMuted = muted;
+  if (_isMuted) {
+    stopNarration();
+  }
+  _muteListeners.forEach((fn) => fn(_isMuted));
+}
+
+export function toggleMute() {
+  const next = !_isMuted;
+  setMuted(next);
+  return next;
+}
+
+export function subscribeMuteChange(listener) {
+  _muteListeners.add(listener);
+  return () => _muteListeners.delete(listener);
+}
 
 export function stopNarration() {
   _stopRequested = true;
   if (_currentAudio) {
-    _currentAudio.pause();
-    _currentAudio.currentTime = 0;
+    try {
+      _currentAudio.pause();
+      _currentAudio.currentTime = 0;
+    } catch (e) {
+      // Ignore pause errors
+    }
     _currentAudio = null;
+  }
+  if (typeof window !== 'undefined' && window.speechSynthesis) {
+    window.speechSynthesis.cancel();
   }
 }
 
-// ─── Resolve URL from audioMap only ──────────────────────────────────────────
+// ─── Resolve URL from audioMap ────────────────────────────────────────────────
 function getAudioUrl(text) {
+  if (!text) return null;
   const url = audioMap[text];
-  if (!url) {
-    console.log(`[Audio] No pre-generated file for: "${text.slice(0, 50)}" — skipping`);
-  }
   return url || null;
+}
+
+// ─── Web Speech Fallback ──────────────────────────────────────────────────────
+function speakWebSpeech(text) {
+  return new Promise((resolve) => {
+    if (typeof window === 'undefined' || !window.speechSynthesis || _stopRequested || _isMuted) {
+      resolve();
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.95;
+      utterance.pitch = 1.0;
+      utterance.onend = () => resolve();
+      utterance.onerror = () => resolve();
+      window.speechSynthesis.speak(utterance);
+    } catch (err) {
+      console.warn('[Audio] WebSpeech fallback error:', err);
+      resolve();
+    }
+  });
 }
 
 // ─── Play one segment ─────────────────────────────────────────────────────────
 export async function speak(text) {
-  if (_stopRequested) return;
+  if (_isMuted || _stopRequested || !text) return;
 
   const url = getAudioUrl(text);
-  if (!url) return; // silent skip
+  if (!url) {
+    await speakWebSpeech(text);
+    return;
+  }
 
   return new Promise((resolve) => {
     const audio = new Audio(url);
     _currentAudio = audio;
 
     audio.onended = () => { _currentAudio = null; resolve(); };
-    audio.onerror = () => {
-      console.warn(`[Audio] Playback error: ${url}`);
+    audio.onerror = async () => {
       _currentAudio = null;
+      await speakWebSpeech(text);
       resolve();
     };
-    audio.play().catch((err) => {
-      console.warn('[Audio] play() blocked by browser:', err.message);
+    audio.play().catch(async (err) => {
+      console.warn('[Audio] play() error, using fallback:', err?.message);
       _currentAudio = null;
+      await speakWebSpeech(text);
       resolve();
     });
   });
 }
 
-// ─── Play segments sequentially with eager preloading ────────────────────────
+// ─── Play segments sequentially ──────────────────────────────────────────────
 export async function narrate(segments) {
-  if (!segments || segments.length === 0) return;
+  if (_isMuted || !segments || segments.length === 0) return;
 
   _stopRequested = false;
-  console.log(`[Narration] Starting — ${segments.length} segment(s)`);
 
   for (let i = 0; i < segments.length; i++) {
-    if (_stopRequested) break;
+    if (_stopRequested || _isMuted) break;
 
     const { text } = segments[i];
+    if (!text) continue;
+
     const url = getAudioUrl(text);
 
-    // Preload next segment while this one plays
+    // Preload next segment if available
     if (i + 1 < segments.length) {
       const nextUrl = getAudioUrl(segments[i + 1].text);
       if (nextUrl) {
@@ -80,19 +134,35 @@ export async function narrate(segments) {
       }
     }
 
-    if (!url || _stopRequested) continue;
+    if (!url) {
+      await speakWebSpeech(text);
+      continue;
+    }
 
     await new Promise((resolve) => {
       const audio = new Audio(url);
       _currentAudio = audio;
+
       audio.onended = () => { _currentAudio = null; resolve(); };
-      audio.onerror = () => { _currentAudio = null; resolve(); };
-      audio.play().catch(() => { _currentAudio = null; resolve(); });
+      audio.onerror = async () => {
+        _currentAudio = null;
+        if (!_stopRequested && !_isMuted) {
+          await speakWebSpeech(text);
+        }
+        resolve();
+      };
+      audio.play().catch(async (err) => {
+        console.warn('[Audio] play() blocked or failed:', err?.message);
+        _currentAudio = null;
+        if (!_stopRequested && !_isMuted) {
+          await speakWebSpeech(text);
+        }
+        resolve();
+      });
     });
   }
 
   _currentAudio = null;
-  console.log('[Narration] Complete');
 }
 
 // ─── Debug helpers ────────────────────────────────────────────────────────────

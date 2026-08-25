@@ -2,13 +2,20 @@
  * Reflect Phase Component
  */
 
+import { useEffect } from 'react';
 import { MascotBubble } from '../layout/MascotBubble';
 import { AudioButton } from '../shared/AudioButton';
 import { useNarration } from '../../hooks/useNarration';
 import { reflectNarration } from '../../utils/narration';
 
-export function ReflectPhase({ stats = {}, onComplete }) {
+export function ReflectPhase({ stats = {}, onComplete, onAudioRegister }) {
   const { replay, isPlaying } = useNarration(reflectNarration);
+
+  useEffect(() => {
+    if (onAudioRegister) {
+      onAudioRegister(replay, isPlaying);
+    }
+  }, [replay, isPlaying, onAudioRegister]);
 
   const totalStars = stats.totalStars || 0;
   const questionsAnswered = stats.questionsAnswered || 0;

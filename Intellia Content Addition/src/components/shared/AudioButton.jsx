@@ -1,22 +1,28 @@
 /**
- * AudioButton — replay narration button.
- * Always visible; shows a pulsing ring while audio is playing.
- *
- * Props:
- *   onReplay   {Function}  called when the button is clicked
- *   isPlaying  {Boolean}   whether narration is currently active
+ * AudioButton — Mute/Unmute & Replay narration button.
+ * Shows 🔇 when muted, animated sound waves when playing, and 🔊 when unmuted/idle.
  */
 
-export function AudioButton({ onReplay, isPlaying = false }) {
+export function AudioButton({ onReplay, isPlaying = false, isMuted = false, onToggleMute }) {
+  const handleClick = (e) => {
+    e.stopPropagation();
+    if (onToggleMute) {
+      onToggleMute();
+    } else if (onReplay) {
+      onReplay();
+    }
+  };
+
   return (
     <button
-      className={`audio-btn ${isPlaying ? 'audio-btn--playing' : ''}`}
-      onClick={onReplay}
-      aria-label={isPlaying ? 'Narration playing — click to replay' : 'Replay narration'}
-      title="Replay narration"
+      className={`audio-btn ${isMuted ? 'audio-btn--muted' : isPlaying ? 'audio-btn--playing' : ''}`}
+      onClick={handleClick}
+      aria-label={isMuted ? 'Unmute audio' : isPlaying ? 'Mute audio' : 'Replay audio'}
+      title={isMuted ? 'Unmute audio' : isPlaying ? 'Mute audio' : 'Replay audio'}
     >
-      {isPlaying ? (
-        /* Animated sound-wave bars */
+      {isMuted ? (
+        <span className="audio-btn__icon" aria-hidden="true">🔇</span>
+      ) : isPlaying ? (
         <span className="audio-btn__bars" aria-hidden="true">
           <span /><span /><span /><span />
         </span>

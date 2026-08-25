@@ -66,14 +66,14 @@ export function PlayPhase({ onContinue }) {
   return (
     <div className="phase-wrap">
       <div className="app">
-        <MascotBubble message={allCleared ? 'Amazing! You cleared all worlds! 🏆' : 'Choose a world to challenge!'} />
+        <MascotBubble message="Pick a world to test your regrouping skills!" />
 
-        <div className="card card-elevated" style={{ marginBottom: '24px' }}>
-          <h2 style={{ textAlign: 'center', marginBottom: '8px', fontSize: '1.4rem' }}>
-            🎮 Play — Choose Your World!
+        <div className="card card-elevated" style={{ textAlign: 'center', marginBottom: '24px' }}>
+          <h2 style={{ fontSize: '1.8rem', color: '#1e293b', marginBottom: '8px' }}>
+            🎮 Practice — Choose Your World!
           </h2>
-          <p style={{ textAlign: 'center', color: 'var(--muted)', marginBottom: '24px' }}>
-            Beat each world to unlock the next one. Earn stars and XP!
+          <p style={{ color: '#64748b', marginBottom: '24px', fontSize: '1.05rem' }}>
+            Earn stars ⭐ by solving addition problems with regrouping. Complete all 3!
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', marginBottom: '24px' }}>

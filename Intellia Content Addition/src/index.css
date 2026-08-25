@@ -527,6 +527,23 @@ body {
   animation: numPulse 3s ease-in-out 1.5s infinite;
 }
 
+.audio-btn--playing {
+  border-color: #22c55e;
+  box-shadow: 0 0 18px rgba(34, 197, 94, 0.6);
+  animation: audioPulse 1.5s ease-in-out infinite;
+}
+
+.audio-btn--muted {
+  border-color: rgba(248, 113, 113, 0.6);
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.audio-btn--muted:hover {
+  background: rgba(239, 68, 68, 0.35);
+  border-color: #f87171;
+}
+
 .eq-op {
   font-family: 'Nunito', sans-serif;
   font-weight: 900;

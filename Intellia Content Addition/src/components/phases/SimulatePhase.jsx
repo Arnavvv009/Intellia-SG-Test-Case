@@ -4,7 +4,6 @@
 
 import { useState, useEffect } from 'react';
 import { MascotBubble } from '../layout/MascotBubble';
-import { AudioButton } from '../shared/AudioButton';
 import { useNarration } from '../../hooks/useNarration';
 import { StationA_Blocks } from './simulate/StationA_Blocks';
 import { StationB_PlaceValue } from './simulate/StationB_PlaceValue';
@@ -24,7 +23,7 @@ const STATIONS = [
   { id: 'D', name: 'Check My Work',        emoji: '✅', component: StationD_CheckWork,  narration: simulateStationDNarration },
 ];
 
-export function SimulatePhase({ onContinue }) {
+export function SimulatePhase({ onContinue, onAudioRegister }) {
   const [activeStation, setActiveStation]   = useState('A');
   const [visited, setVisited]               = useState(new Set(['A']));
   const [showNudge, setShowNudge]           = useState(false);
@@ -35,17 +34,23 @@ export function SimulatePhase({ onContinue }) {
   const nextStation     = STATIONS[currentIdx + 1] || null;
   const allVisited      = STATIONS.every((s) => visited.has(s.id));
 
+  const { replay, isPlaying } = useNarration(currentStation.narration, [activeStation]);
+
+  useEffect(() => {
+    if (onAudioRegister) {
+      onAudioRegister(replay, isPlaying);
+    }
+  }, [replay, isPlaying, onAudioRegister]);
+
   // Mark station visited and show nudge after 3 s
   useEffect(() => {
     setVisited((prev) => new Set([...prev, activeStation]));
     setShowNudge(false);
-    const t = setTimeout(() => setShowNudge(true), 3000);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setShowNudge(true), 3000);
+    return () => clearTimeout(timer);
   }, [activeStation]);
 
-  const { replay, isPlaying } = useNarration(currentStation.narration, [activeStation]);
-
-  const handleTabClick = (id) => {
+  const handleStationChange = (id) => {
     setActiveStation(id);
   };
 
@@ -60,7 +65,7 @@ export function SimulatePhase({ onContinue }) {
               <button
                 key={station.id}
                 className={`station-tab ${activeStation === station.id ? 'active' : ''} ${visited.has(station.id) ? 'visited' : ''}`}
-                onClick={() => handleTabClick(station.id)}
+                onClick={() => handleStationChange(station.id)}
               >
                 {visited.has(station.id) && station.id !== activeStation ? '✓ ' : ''}{station.emoji} Station {station.id}
               </button>
@@ -69,30 +74,16 @@ export function SimulatePhase({ onContinue }) {
 
           <h2 className="sim-title">
             {currentStation.emoji} {currentStation.name}
-            <AudioButton onReplay={replay} isPlaying={isPlaying} />
           </h2>
 
           <div style={{ minHeight: '400px', marginBottom: '24px' }}>
             <StationComponent />
           </div>
 
-          {/* Next-station nudge */}
-          {showNudge && nextStation && !allVisited && (
-            <div className="station-nudge" onClick={() => handleTabClick(nextStation.id)}>
-              <span className="station-nudge__icon">👉</span>
-              <span>
-                Great work! Now try{' '}
-                <strong>Station {nextStation.id} — {nextStation.name}</strong>{' '}
-                {nextStation.emoji}
-              </span>
-              <span className="station-nudge__arrow">→</span>
-            </div>
-          )}
-
           <div style={{ textAlign: 'center', marginTop: '8px' }}>
             {activeStation === 'D' ? (
               <button className="btn-primary" onClick={onContinue}>
-                All Done! → Play 🎮
+                All Done! → Practice 🎮
               </button>
             ) : (
               <p className="station-explore-hint">

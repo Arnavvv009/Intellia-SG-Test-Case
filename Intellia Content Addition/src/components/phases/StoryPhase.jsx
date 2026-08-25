@@ -2,7 +2,7 @@
  * Story Phase Component
  */
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { MascotBubble } from '../layout/MascotBubble';
 import { AudioButton } from '../shared/AudioButton';
 import { STORY_SLIDES } from '../../data/storySlides';
@@ -14,18 +14,24 @@ import {
   storySlide4Narration,
 } from '../../utils/narration';
 
-const NARRATIONS = [
-  storySlide1Narration,
-  storySlide2Narration,
-  storySlide3Narration,
-  storySlide4Narration,
-];
-
-export function StoryPhase({ onContinue }) {
+export function StoryPhase({ onContinue, onAudioRegister }) {
   const [currentSlide, setCurrentSlide] = useState(0);
 
+  const narrationFns = [
+    storySlide1Narration,
+    storySlide2Narration,
+    storySlide3Narration,
+    storySlide4Narration,
+  ];
+
   // Re-runs narration whenever the slide changes
-  const { replay, isPlaying } = useNarration(NARRATIONS[currentSlide], [currentSlide]);
+  const { replay, isPlaying } = useNarration(narrationFns[currentSlide], [currentSlide]);
+
+  useEffect(() => {
+    if (onAudioRegister) {
+      onAudioRegister(replay, isPlaying);
+    }
+  }, [replay, isPlaying, onAudioRegister]);
 
   const slide = STORY_SLIDES[currentSlide];
   const progress = ((currentSlide + 1) / STORY_SLIDES.length) * 100;

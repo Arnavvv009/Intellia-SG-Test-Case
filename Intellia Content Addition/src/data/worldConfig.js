@@ -40,6 +40,15 @@ export const WORLDS = {
 
 export const PHASE_ORDER = ['intro', 'wonder', 'story', 'simulate', 'play', 'reflect'];
 
+export const PHASE_LABELS = {
+  intro: 'Intro',
+  wonder: 'Wonder',
+  story: 'Story',
+  simulate: 'Simulate',
+  play: 'Practice',
+  reflect: 'Reflect',
+};
+
 export const PHASE_ICONS = {
   intro: '🎮',
   wonder: '🔮',

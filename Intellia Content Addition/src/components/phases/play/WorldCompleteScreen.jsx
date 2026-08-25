@@ -34,7 +34,7 @@ export function WorldCompleteScreen({ worldId, finalScore, onContinue }) {
       </div>
 
       <button className="btn-primary" onClick={onContinue}>
-        {meta.isLast ? 'Back to Worlds 🗺️' : `Play ${meta.next} →`}
+        {meta.isLast ? 'Back to Worlds 🗺️' : `Practice ${meta.next} →`}
       </button>
     </div>
   );

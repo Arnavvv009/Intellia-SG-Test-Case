@@ -38,7 +38,7 @@ const JOURNEY_STEPS = [
   { icon: '🔮', label: 'Wonder', desc: 'Ask big questions!' },
   { icon: '📖', label: 'Story', desc: "Follow Emma's adventure" },
   { icon: '✏️', label: 'Simulate', desc: 'Hands-on experiments' },
-  { icon: '🎮', label: 'Play', desc: 'Test your skills!' },
+  { icon: '🎮', label: 'Practice', desc: 'Test your skills!' },
   { icon: '📋', label: 'Reflect', desc: 'Celebrate your learning' },
 ];
 

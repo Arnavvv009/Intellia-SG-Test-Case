@@ -1,13 +1,5 @@
-/**
- * useNarration — plays a narration sequence on mount, stops on unmount.
- *
- * Handles React 18 Strict Mode double-invoke correctly:
- * the cleanup from the first run stops any in-progress audio before
- * the second run starts, so only one voice plays at a time.
- */
-
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { narrate, stopNarration } from '../utils/audio.js';
+import { narrate, stopNarration, setMuted, isMuted } from '../utils/audio.js';
 
 export function useNarration(narrationFn, deps = []) {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -16,7 +8,7 @@ export function useNarration(narrationFn, deps = []) {
   const activeRef = useRef(false);
 
   const play = useCallback(async () => {
-    if (!narrationFn) return;
+    if (!narrationFn || isMuted()) return;
     const segments = narrationFn();
     if (!segments || segments.length === 0) return;
 
@@ -30,7 +22,7 @@ export function useNarration(narrationFn, deps = []) {
     // Mark this instance as active
     activeRef.current = true;
 
-    // Stop anything already playing before starting (handles Strict Mode re-run)
+    // Stop anything already playing before starting
     stopNarration();
     play();
 
@@ -43,6 +35,7 @@ export function useNarration(narrationFn, deps = []) {
   }, deps);
 
   const replay = useCallback(() => {
+    setMuted(false);
     stopNarration();
     play();
   }, [play]);

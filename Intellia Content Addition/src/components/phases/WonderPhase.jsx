@@ -50,7 +50,7 @@ function ThoughtBubble({ text, delay, index }) {
   );
 }
 
-export function WonderPhase({ onContinue }) {
+export function WonderPhase({ onContinue, onAudioRegister }) {
   const [activePrompt, setActivePrompt] = useState(0);
   const [showStickers, setShowStickers] = useState(false);
   const [showQuestion, setShowQuestion] = useState(false);
@@ -58,6 +58,12 @@ export function WonderPhase({ onContinue }) {
   const [pulsing, setPulsing] = useState(false);
 
   const { replay, isPlaying } = useNarration(wonderNarration);
+
+  useEffect(() => {
+    if (onAudioRegister) {
+      onAudioRegister(replay, isPlaying);
+    }
+  }, [replay, isPlaying, onAudioRegister]);
 
   useEffect(() => {
     setTimeout(() => setShowStickers(true), 400);
